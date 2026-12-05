@@ -95,6 +95,7 @@ background:radial-gradient(420px 420px at 12% 6%,#ffffff 0,transparent 70%),radi
 
 <script>
 const $=id=>document.getElementById(id);
+const CR=a=>{const n=parseInt(a.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<31){if(mx>230)return '#c3c6cc';if(mx<77)return '#5a5b62'}return mix(a,-.4)};
 const mix=(h,t)=>{const n=parseInt(h.slice(1),16),f=t<0?0:255,p=Math.abs(t);return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(f-v)*p).toString(16).padStart(2,'0')).join('')};
 const P=['#e5121f','#f58a12','#f6d62a','#8dc63f','#2a9fca','#a46fe0','#f3829e','#ffffff','#c3b091','#26262b','#9aa0a6','#3f63a6'];
 const G='#f0c75e';
@@ -131,9 +132,9 @@ const CATS=[
 ['西裝',(c,d)=>SL(c,48)+`<path d="${T}" fill="${c}"/><path d="M178 214 L222 214 L200 296Z" fill="#fff"/><path d="M178 214 L200 296 L168 250Z M222 214 L200 296 L232 250Z" fill="${d}"/><circle cx="200" cy="318" r="4" fill="#fff"/>`],
 ['洋裝',(c,d)=>SL(c)+`<path d="${TP(213,306,5,0)}" fill="${c}"/><path d="M122 300 Q200 318 278 300 L304 392 Q200 420 96 392Z" fill="${c}"/><path d="M127 296 Q200 314 273 296 L275 310 Q200 328 125 310Z" fill="${d}"/>`]]},
 {id:'bottom',name:'下著',vb:'80 320 240 110',items:[
-['長褲',(c,d)=>`<path d="${TP(326,380,4,0)}" fill="${c}"/><path d="M200 372 V345" stroke="${d}" stroke-width="3"/>`],
-['裙子',(c,d)=>`<path d="M128 332 Q200 350 272 332 L298 396 Q200 418 102 396Z" fill="${c}"/><path d="M160 344 L148 404M200 350 V412M240 344 L252 404" stroke="${d}" stroke-opacity=".5" stroke-width="3"/>`],
-['牛仔褲',(c)=>`<path d="${TP(326,380,4,0)}" fill="${c}"/><path d="M200 334V376" stroke="#f0c75e" stroke-width="2.5"/><rect x="168" y="340" width="28" height="24" rx="7" fill="none" stroke="#f0c75e" stroke-width="2"/><rect x="204" y="340" width="28" height="24" rx="7" fill="none" stroke="#f0c75e" stroke-width="2"/>`]]},
+['長褲',(c,d)=>`<path d="${TP(326,380,4,0)}" fill="${c}"/><path d="M200 372 V345" stroke="${CR(c)}" stroke-width="3"/>`],
+['裙子',(c,d)=>`<path d="M128 332 Q200 350 272 332 L298 396 Q200 418 102 396Z" fill="${c}"/><path d="M160 344 L150 396M200 350 V402M240 344 L250 396" stroke="${d}" stroke-opacity=".5" stroke-width="3"/>`],
+['牛仔褲',(c)=>`<path d="${TP(326,380,4,0)}" fill="${c}"/><path d="M200 334V352" stroke="#f0c75e" stroke-width="2.5"/><path d="M200 352V378" stroke="${CR(c)}" stroke-width="2.5"/><rect x="168" y="340" width="28" height="24" rx="7" fill="none" stroke="#f0c75e" stroke-width="2"/><rect x="204" y="340" width="28" height="24" rx="7" fill="none" stroke="#f0c75e" stroke-width="2"/>`]]},
 {id:'shoe',name:'鞋子',vb:'100 380 200 56',items:[
 ['球鞋',(c)=>SH(x=>`<ellipse cx="${x}" cy="414" rx="40" ry="16" fill="${c}"/><ellipse cx="${x}" cy="424" rx="42" ry="7" fill="#fff"/><path d="M${x-14} 404l10 6M${x} 402l10 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
 ['膠質雨鞋',(c,d)=>SH(x=>`<rect x="${x-33}" y="382" width="66" height="30" rx="9" fill="${c}"/><ellipse cx="${x+3}" cy="414" rx="40" ry="12" fill="${c}"/><rect x="${x-35}" y="378" width="70" height="8" rx="4" fill="${d}"/>`)]]},
@@ -163,12 +164,12 @@ const CATS=[
 CATS[0].items.push(['貝雷帽',(c,d)=>`<ellipse cx="200" cy="88" rx="62" ry="22" fill="${c}"/><circle cx="200" cy="64" r="5" fill="${d}"/>`],['漁夫帽',(c,d)=>`<path d="M152 90 Q152 54 200 54 Q248 54 248 90Z" fill="${c}"/><ellipse cx="200" cy="92" rx="78" ry="11" fill="${d}"/>`],['兔耳',(c)=>`<ellipse cx="172" cy="56" rx="13" ry="42" fill="${c}"/><ellipse cx="228" cy="56" rx="13" ry="42" fill="${c}"/>`],['貓耳',(c)=>`<path d="M150 104 L162 44 L196 90Z M250 104 L238 44 L204 90Z" fill="${c}"/>`]);
 CATS[8].items.push(['冰淇淋',(c,d,l)=>`<path d="M298 220 L316 300 L334 220Z" fill="#e3b36b"/><circle cx="316" cy="204" r="26" fill="${c}"/><circle cx="316" cy="176" r="19" fill="${l}"/>`],['咖啡杯',(c)=>`<rect x="292" y="236" width="48" height="58" rx="8" fill="#fff"/><rect x="288" y="226" width="56" height="14" rx="6" fill="${c}"/>`],['購物袋',(c,d)=>`<path d="M300 226 Q316 196 332 226" stroke="${d}" stroke-width="4" fill="none"/><rect x="290" y="226" width="56" height="76" rx="8" fill="${c}"/>`]);
 CATS[2].items.push(['文字T恤',(c,d)=>SL(c)+`<path d="${T}" fill="${c}"/><path d="M166 262H234M172 277H214M168 292H228" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`],['Boxy上衣',(c)=>`<path d="M92 236 L150 214 Q200 238 250 214 L308 236 L292 298 L262 288 L262 330 L138 330 L138 288 L108 298Z" fill="${c}"/>`],['針織毛衣',(c,d)=>SL(c)+`<path d="${T}" fill="${c}"/><path d="M110 250H290M110 270H290M110 290H290M110 310H290" stroke="${d}" stroke-opacity=".35" stroke-width="3"/>`],['拉鍊外套',(c,d)=>SL(c)+`<path d="${T}" fill="${c}"/><path d="M200 222V350" stroke="${G}" stroke-width="4"/>`],['吊帶背心',(c)=>`<path d="${TP(238,346,3,16)}" fill="${c}"/><path d="M172 240L178 206M228 240L222 206" stroke="${c}" stroke-width="9" stroke-linecap="round"/>`]);
-CATS[3].items.push(['寬褲',(c)=>`<path d="${TP(326,388,9,0)}" fill="${c}"/>`],['落地褲',(c)=>`<path d="${TP(326,394,12,0)}" fill="${c}"/>`],['百褶短裙',(c,d)=>`<path d="M136 332 L264 332 L292 380 L108 380Z" fill="${c}"/><path d="M160 336L148 378M184 336L178 378M216 336L222 378M240 336L252 378" stroke="${d}" stroke-opacity=".5" stroke-width="3"/>`]);
+CATS[3].items.push(['寬褲',(c)=>`<path d="${TP(326,388,9,0)}" fill="${c}"/><path d="M200 360V388" stroke="${CR(c)}" stroke-width="3"/>`],['落地褲',(c)=>`<path d="${TP(326,394,12,0)}" fill="${c}"/><path d="M200 360V392" stroke="${CR(c)}" stroke-width="3"/>`],['百褶短裙',(c,d)=>`<path d="M136 332 L264 332 L292 380 L108 380Z" fill="${c}"/><path d="M160 336L148 378M184 336L178 378M216 336L222 378M240 336L252 378" stroke="${d}" stroke-opacity=".5" stroke-width="3"/>`]);
 CATS[2].items.push(['愛心T',(c)=>SL(c)+`<path d="${T}" fill="${c}"/><path d="M200 292C168 268 168 240 188 240C196 240 200 246 200 250C200 246 204 240 212 240C232 240 232 268 200 292Z" fill="#e05060"/><g transform="translate(200 264) scale(.8) translate(-200 -264)"><path d="M200 292C168 268 168 240 188 240C196 240 200 246 200 250C200 246 204 240 212 240C232 240 232 268 200 292Z" fill="#5ba0dd"/></g><circle cx="200" cy="266" r="9" fill="#c98536"/>`]);
 CATS[3].items.push(['寬鬆直筒褲',(c)=>`<path d="${TP(326,392,10,0)}" fill="${c}"/><path d="M200 340V380" stroke="#000" stroke-opacity=".25" stroke-width="2"/>`]);
 CATS[8].items.splice(4,2);
 CATS[2].items.push(['Polo衫',(c)=>SL(c)+`<path d="${T}" fill="${c}"/><path d="M180 216L200 236L220 216L212 210L200 222L188 210Z" fill="#fff" fill-opacity=".5"/><path d="M200 230V268" stroke="#000" stroke-opacity=".25" stroke-width="3"/>`],['襯衫',(c)=>SL(c,95)+`<path d="${T}" fill="${c}"/><path d="M176 214L200 244L224 214L214 208L200 224L186 208Z" fill="#fff" fill-opacity=".6"/><path d="M200 240V330" stroke="#000" stroke-opacity=".25" stroke-width="3"/>`]);
-CATS[3].items.push(['工裝褲',(c)=>`<path d="${TP(326,392,9,0)}" fill="${c}"/><rect x="228" y="352" width="26" height="26" rx="4" fill="#000" fill-opacity=".18"/><rect x="146" y="352" width="26" height="26" rx="4" fill="#000" fill-opacity=".18"/>`]);
+CATS[3].items.push(['工裝褲',(c)=>`<path d="${TP(326,392,9,0)}" fill="${c}"/><rect x="228" y="352" width="26" height="26" rx="4" fill="#000" fill-opacity=".18"/><rect x="146" y="352" width="26" height="26" rx="4" fill="#000" fill-opacity=".18"/><path d="M200 362V390" stroke="${CR(c)}" stroke-width="3"/>`]);
 CATS.push(Object.assign({},CATS[2],{id:'coat',name:'外套',items:[CATS[2].items[4],CATS[2].items[9],['連帽外套',(c)=>SL(c,75)+`<path d="${T}" fill="${c}"/><path d="M150 214Q200 170 250 214" stroke="${c}" stroke-width="16" fill="none"/><path d="M200 220V340" stroke="#000" stroke-opacity=".3" stroke-width="3"/>`],['棒球外套',(c)=>SL('#f4f4f2',90)+`<path d="${T}" fill="${c}"/><path d="M200 220V340" stroke="#fff" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/>`],['羽絨外套',(c)=>SL(c,80)+`<path d="${T}" fill="${c}"/><path d="M112 252H288M112 282H288M112 312H288" stroke="#000" stroke-opacity=".25" stroke-width="3"/>`],['針織背心',(c)=>`<path d="M142 216L200 262L258 216L272 330L128 330Z" fill="${c}"/><path d="M150 230V324M170 240V326M190 255V328M210 255V328M230 240V326M250 230V324" stroke="#000" stroke-opacity=".15" stroke-width="3"/>`]]}));
 CATS[CATS.length-1].items.pop();
 
@@ -204,7 +205,7 @@ CATS.find(c=>c.id==='back').items.push(['側背包',(c,d)=>`<path d="M268 214L13
 CATS.find(c=>c.id==='suit').items.push(['水手服',(c,d)=>SL(c,30)+`<path d="${TP(213,300,5,0)}" fill="${c}"/><path d="M122 300Q200 310 278 300L296 384Q200 394 104 384Z" fill="${c}"/><path d="M158 214H242L206 270L200 276L194 270Z" fill="#fff"/><path d="M164 220L196 262M236 220L204 262" stroke="${d}" stroke-width="3"/><path d="M186 270H214L200 288Z" fill="#e5121f"/>`]);
 CATS.find(c=>c.id==='bottom').items.push(
 ['熱褲',(c,d)=>`<path d="${TP(326,360,4,0)}" fill="${c}"/><path d="M200 372V345" stroke="${d}" stroke-width="3"/>`],
-['蓬蓬紗裙',(c,d)=>`<path d="M126 326Q200 338 274 326L318 378Q300 386 288 376Q272 388 258 378Q240 390 226 378Q200 390 174 378Q158 388 142 378Q128 388 112 378Q104 386 82 378Z" fill="${c}"/><path d="M150 346Q200 360 250 346" stroke="${d}" stroke-width="3" fill="none" stroke-opacity=".5"/>`]);
+['蓬蓬紗裙',(c,d,l)=>{const sc=(xl,xr,y,n,a)=>{let t='';const w=(xr-xl)/n;for(let i=0;i<n;i++){const xa=xr-i*w;t+=`Q${(xa-w/2).toFixed(1)} ${y+a} ${(xa-w).toFixed(1)} ${y} `}return t};return `<path d="M124 326Q200 340 276 326L318 394 ${sc(82,318,394,9,12)}Z" fill="${d}"/><path d="M127 326Q200 340 273 326L308 384 ${sc(92,308,384,8,12)}Z" fill="${c}"/><path d="M131 326Q200 340 269 326L296 372 ${sc(104,296,372,7,11)}Z" fill="${l}"/><path d="M128 326Q200 340 272 326" stroke="${d}" stroke-width="4" fill="none"/>`}]);
 CATS.find(c=>c.id==='coat').items.push(
 ['牛仔外套',(c,d)=>SL(c,80)+`<path d="${T}" fill="${c}"/><path d="M168 214L200 214L176 238Z M232 214L200 214L224 238Z" fill="#000" fill-opacity=".2"/><rect x="158" y="254" width="26" height="22" rx="4" fill="none" stroke="${d}" stroke-width="2.5"/><rect x="216" y="254" width="26" height="22" rx="4" fill="none" stroke="${d}" stroke-width="2.5"/><circle cx="200" cy="244" r="3" fill="#d9a93a"/><circle cx="200" cy="272" r="3" fill="#d9a93a"/><circle cx="200" cy="300" r="3" fill="#d9a93a"/>`],
 ['風衣',(c,d)=>SL(c,80)+`<path d="${T}" fill="${c}"/><path d="M128 330L272 330L298 408Q200 420 102 408Z" fill="${c}"/><path d="M164 214L200 214L170 290Z M236 214L200 214L230 290Z" fill="#000" fill-opacity=".22"/><rect x="118" y="306" width="164" height="14" rx="5" fill="#000" fill-opacity=".25"/><rect x="192" y="306" width="16" height="14" rx="2" fill="#d9a93a"/><circle cx="186" cy="246" r="3.5" fill="#d9a93a"/><circle cx="214" cy="246" r="3.5" fill="#d9a93a"/><circle cx="186" cy="270" r="3.5" fill="#d9a93a"/><circle cx="214" cy="270" r="3.5" fill="#d9a93a"/>`]);
@@ -235,7 +236,7 @@ CATS.find(c=>c.id==='top').items.push(['短版上衣',(c)=>SL(c,30)+`<path d="${
 CATS.find(c=>c.id==='bottom').items.push(['背帶褲',(c,d)=>`<path d="${TP(326,380,4,0)}" fill="${c}"/><rect x="172" y="322" width="56" height="26" rx="6" fill="${c}" stroke="${d}"/><path d="M178 322L170 320M222 322L230 320" stroke="${c}" stroke-width="8"/><circle cx="178" cy="336" r="3" fill="#d9a93a"/><circle cx="222" cy="336" r="3" fill="#d9a93a"/>`]);
 CATS.find(c=>c.id==='coat').items.push(
 ['毛絨外套',(c)=>SL(c,80)+`<path d="${T}" fill="${c}"/><path d="M144 214Q200 190 256 214" stroke="${c}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="200" cy="256" r="6" fill="#000" fill-opacity=".3"/><circle cx="200" cy="286" r="6" fill="#000" fill-opacity=".3"/>`],
-['飛行外套',(c)=>SL(c,80)+`<path d="${TP(213,330,5,0)}" fill="${c}"/><rect x="118" y="318" width="164" height="16" rx="6" fill="#000" fill-opacity=".3"/><path d="M200 222V318" stroke="#ddd" stroke-width="3"/><path d="M164 214Q200 230 236 214" stroke="#ff7a1a" stroke-width="10" fill="none"/>`]);
+['飛行外套',(c)=>SL(c,80)+`<path d="${TP(213,330,5,0)}" fill="${c}"/><rect x="118" y="318" width="164" height="16" rx="6" fill="#000" fill-opacity=".3"/><path d="M200 222V318" stroke="#ddd" stroke-width="3"/><path d="M164 214Q200 230 236 214" stroke="#1c2f66" stroke-width="10" fill="none"/>`]);
 
 CATS.find(c=>c.id==='top').items.push(['小熊T',(c,d)=>SL(c)+`<path d="${T}" fill="${c}"/><path d="M178 216 Q200 238 222 216" stroke="${d}" stroke-width="4" fill="none"/><g transform="translate(200 270) scale(.1) translate(-300 -460)" stroke="none"><ellipse cx="236" cy="800" rx="64" ry="40" fill="#99683f" stroke="#5e3d22" stroke-width="10"/><ellipse cx="364" cy="800" rx="64" ry="40" fill="#99683f" stroke="#5e3d22" stroke-width="10"/><path d="M252 540L250 785" stroke="#2c3956" stroke-width="92"/><path d="M348 540L350 785" stroke="#2c3956" stroke-width="92"/><rect x="204" y="712" width="92" height="74" fill="#6b84ad"/><rect x="304" y="712" width="92" height="74" fill="#6b84ad"/><path d="M300 600V790" stroke="#0e1424" stroke-width="12"/><rect x="200" y="293" width="200" height="300" rx="30" fill="#f6f6f6"/><path d="M222 345L230 448M378 345L370 448" stroke="#5e3d22" stroke-width="96" stroke-linecap="round"/><path d="M222 345L230 448M378 345L370 448" stroke="#99683f" stroke-width="86" stroke-linecap="round"/><ellipse cx="222" cy="338" rx="48" ry="42" fill="#f6f6f6"/><ellipse cx="378" cy="338" rx="48" ry="42" fill="#f6f6f6"/><ellipse cx="380" cy="342" rx="14" ry="20" fill="#c0141a"/><ellipse cx="380" cy="342" rx="7" ry="11" fill="#fff"/><ellipse cx="380" cy="342" rx="3.5" ry="5.5" fill="#c0141a"/><path d="M370 456L212 404" stroke="#5e3d22" stroke-width="94" stroke-linecap="round"/><path d="M370 456L212 404" stroke="#99683f" stroke-width="84" stroke-linecap="round"/><path d="M230 456L388 404" stroke="#5e3d22" stroke-width="94" stroke-linecap="round"/><path d="M230 456L388 404" stroke="#99683f" stroke-width="84" stroke-linecap="round"/><g fill="#99683f" stroke="#5e3d22" stroke-width="10"><ellipse cx="180" cy="128" rx="44" ry="56"/><ellipse cx="420" cy="128" rx="44" ry="56"/><ellipse cx="300" cy="186" rx="135" ry="118"/><ellipse cx="300" cy="258" rx="88" ry="54"/></g><ellipse cx="300" cy="186" rx="133" ry="116" fill="#99683f"/><ellipse cx="300" cy="258" rx="86" ry="52" fill="#99683f"/><ellipse cx="184" cy="136" rx="22" ry="34" fill="#6b4226" fill-opacity=".6"/><ellipse cx="416" cy="136" rx="22" ry="34" fill="#6b4226" fill-opacity=".6"/><ellipse cx="300" cy="268" rx="55" ry="32" fill="#c79a66" fill-opacity=".6"/><ellipse cx="300" cy="228" rx="14" ry="11" fill="#150d0a"/><ellipse cx="246" cy="188" rx="46" ry="30" fill="#d4d6da"/><ellipse cx="354" cy="188" rx="46" ry="30" fill="#d4d6da"/><ellipse cx="246" cy="188" rx="40" ry="24" fill="#101319"/><ellipse cx="354" cy="188" rx="40" ry="24" fill="#101319"/><rect x="290" y="180" width="20" height="12" fill="#0c0e13"/><path d="M202 184L180 176M398 184L420 176" stroke="#0c0e13" stroke-width="6"/><ellipse cx="232" cy="176" rx="18" ry="6" fill="#8a93a6" fill-opacity=".5"/><ellipse cx="340" cy="176" rx="18" ry="6" fill="#8a93a6" fill-opacity=".5"/></g>`]);
 
@@ -246,9 +247,9 @@ setItem('top','條紋衫',(c)=>SL(c)+`<clipPath id="tcs"><path d="${T}"/></clipP
 setItem('top','連帽衣',(c,d)=>SL(c,50)+`<path d="${T}" fill="${c}"/><path d="M152 298Q200 314 248 298L254 332Q200 352 146 332Z" fill="${d}" fill-opacity=".4"/><path d="M188 230V264M212 230V264" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`);
 setItem('top','背心',(c)=>`<path d="${TP(214,346,3,16)}" fill="${c}"/>`);
 setItem('top','Boxy上衣',(c)=>`<path d="M92 236 L150 214 Q200 224 250 214 L308 236 L292 298 L262 288 L262 330 L138 330 L138 288 L108 298Z" fill="${c}"/>`);
-setItem('bottom','寬鬆直筒褲',(c)=>`<path d="${TP(326,392,10,0)}" fill="${c}"/><g fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2.5" stroke-linecap="round"><path d="M200 340V384"/><path d="M168 352Q176 364 166 380"/><path d="M232 352Q224 364 234 380"/><path d="M150 366Q160 372 154 386"/><path d="M250 366Q240 372 246 386"/></g>`);
-setItem('bottom','熱褲',(c)=>`<path d="${TP(326,376,4,0)}" fill="${c}"/><path d="M200 352V376" stroke="#000" stroke-opacity=".4" stroke-width="3"/>`);
-setItem('bottom','背帶褲',(c,d)=>`<path d="${TP(322,388,4,0)}" fill="${c}"/><rect x="169" y="272" width="62" height="52" rx="14" fill="${c}" stroke="${d}" stroke-width="2"/><rect x="186" y="302" width="28" height="16" rx="4" fill="${d}" fill-opacity=".35"/><path d="M174 276L172 262M226 276L228 262" stroke="${c}" stroke-width="12" stroke-linecap="round"/><circle cx="174" cy="279" r="4" fill="#d9a93a"/><circle cx="226" cy="279" r="4" fill="#d9a93a"/>`);
+setItem('bottom','寬鬆直筒褲',(c)=>`<path d="${TP(326,392,10,0)}" fill="${c}"/><path d="M200 358V390" stroke="${CR(c)}" stroke-width="3"/>`);
+setItem('bottom','熱褲',(c)=>`<path d="${TP(326,376,4,0)}" fill="${c}"/><path d="M200 352V376" stroke="${CR(c)}" stroke-width="3"/>`);
+setItem('bottom','背帶褲',(c,d)=>`<path d="${TP(322,388,4,0)}" fill="${c}"/><path d="M200 362V388" stroke="${CR(c)}" stroke-width="3"/><path d="M178 280L178 262M222 280L222 262" stroke="${c}" stroke-width="13" stroke-linecap="round"/><rect x="168" y="266" width="64" height="80" rx="10" fill="${c}"/><rect x="186" y="298" width="28" height="16" rx="4" fill="${d}" fill-opacity=".35"/><circle cx="178" cy="277" r="4" fill="#d9a93a"/><circle cx="222" cy="277" r="4" fill="#d9a93a"/>`);
 CATS.find(c=>c.id==='bottom').vb='80 266 240 164';
 setItem('suit','水手服',(c,d)=>SL('#fff',30)+`<path d="${TP(213,300,5,0)}" fill="#fff"/><path d="M122 300Q200 310 278 300L296 384Q200 394 104 384Z" fill="${c}"/><path d="M158 214H242L206 270L200 276L194 270Z" fill="${c}"/><path d="M162 220L196 262M238 220L204 262" stroke="#fff" stroke-width="3"/><path d="M186 270H214L200 288Z" fill="#e5121f"/>`);
 setItem('suit','吊帶連身裙',(c,d)=>`<path d="M126 242Q200 254 274 242L278 304L122 304Z" fill="${c}"/><path d="M124 300Q200 312 276 300L304 388Q200 404 96 388Z" fill="${c}"/><path d="M170 244L176 214M230 244L224 214" stroke="${c}" stroke-width="12" stroke-linecap="round"/><circle cx="172" cy="252" r="4" fill="#d9a93a"/><circle cx="228" cy="252" r="4" fill="#d9a93a"/>`);
@@ -271,8 +272,8 @@ CATS.find(c=>c.id==='hair').items.push(
 ['頭頂小雲朵',(c,d,l)=>`<ellipse cx="200" cy="64" rx="38" ry="13" fill="${c}"/><circle cx="178" cy="60" r="15" fill="${c}"/><circle cx="200" cy="50" r="19" fill="${c}"/><circle cx="224" cy="58" r="16" fill="${c}"/><ellipse cx="192" cy="45" rx="7" ry="4" fill="#fff" fill-opacity=".6" stroke="none"/>`]);
 
 CATS.find(c=>c.id==='suit').items.push(
-['運動套裝',(c,d)=>{const w=c==='#ffffff'?'#aeb3bb':'#fff';return `<path d="${TP(326,392,6,0)}" fill="${c}"/><path d="M200 356V390" stroke="${d}" stroke-width="3" stroke-opacity=".7" fill="none"/><path d="M138 336L132 390M262 336L268 390" stroke="${w}" stroke-width="5" fill="none" stroke-opacity="1"/>`+SL(c,48)+`<path d="${TP(213,338,5,6)}" fill="${c}"/><path d="M128 256Q200 268 272 256" stroke="${w}" stroke-width="5" fill="none" stroke-opacity="1"/><path d="M200 222V334" stroke="${w}" stroke-width="3" stroke-opacity="1"/><circle cx="200" cy="232" r="4" fill="${w}"/>`}],
-['西裝套裝',(c,d)=>`<path d="${TP(326,392,4,0)}" fill="${c}"/><path d="M200 356V388" stroke="${d}" stroke-width="3"/>`+SL(c,48)+`<path d="${TP(213,346,5,16)}" fill="${c}"/><path d="M178 214L222 214L200 296Z" fill="${c==='#ffffff'?'#c7d6ee':'#fff'}"/><path d="M178 214L200 296L168 250Z M222 214L200 296L232 250Z" fill="${d}"/><path d="M196 230H204L207 268L200 280L193 268Z" fill="#c8202e"/><circle cx="204" cy="318" r="4" fill="${d}"/>`]);
+['運動套裝',(c,d)=>{const w=c==='#ffffff'?'#aeb3bb':'#fff';return `<path d="${TP(326,392,6,0)}" fill="${c}"/><path d="M200 356V390" stroke="${CR(c)}" stroke-width="3" fill="none"/><path d="M138 336L132 390M262 336L268 390" stroke="${w}" stroke-width="5" fill="none" stroke-opacity="1"/>`+SL(c,48)+`<path d="${TP(213,338,5,6)}" fill="${c}"/><path d="M128 256Q200 268 272 256" stroke="${w}" stroke-width="5" fill="none" stroke-opacity="1"/><path d="M200 222V334" stroke="${w}" stroke-width="3" stroke-opacity="1"/><circle cx="200" cy="232" r="4" fill="${w}"/>`}],
+['西裝套裝',(c,d)=>`<path d="${TP(326,392,4,0)}" fill="${c}"/><path d="M200 356V388" stroke="${CR(c)}" stroke-width="3"/>`+SL(c,48)+`<path d="${TP(213,346,5,16)}" fill="${c}"/><path d="M178 214L222 214L200 296Z" fill="${c==='#ffffff'?'#c7d6ee':'#fff'}"/><path d="M178 214L200 296L168 250Z M222 214L200 296L232 250Z" fill="${d}"/><path d="M196 230H204L207 268L200 280L193 268Z" fill="#c8202e"/><circle cx="204" cy="318" r="4" fill="${d}"/>`]);
 CATS.find(c=>c.id==='neck').items.push(
 ['水滴墜',(c,d,l)=>`<path d="${CH}" stroke="${G}" stroke-width="3" fill="none"/><circle cx="200" cy="246" r="3" fill="${G}"/><path d="M200 248C200 248 189 260 189 266A11 11 0 0 0 211 266C211 260 200 248 200 248Z" fill="${c}" fill-opacity=".9"/><ellipse cx="195" cy="266" rx="2.6" ry="4.6" fill="#fff" fill-opacity=".6" stroke="none"/>`]);
 CATS.find(c=>c.id==='face').items.push(
@@ -364,7 +365,7 @@ vec3 chainB(float u){float sq=sqrt(max(.01,1.-pow(74./(104.+nTh),2.)));float rx=
 float chainD(vec3 p,float r){float d=1e5;vec3 a=chainP(0.);for(int i=1;i<=10+Z0;i++){vec3 b=chainP(float(i)/10.);d=min(d,cap(p,a,b,r));a=b;}
   a=chainB(0.);for(int i=1;i<=14+Z0;i++){vec3 b=chainB(float(i)/14.);d=min(d,cap(p,a,b,r));a=b;}return d;}
 float shz(float x,float y,float t){return (56.+t)*sqrt(max(0.,1.-pow((x-200.)/(74.+t),2.)-pow((y-298.)/(104.+t),2.)));}
-float tut(vec3 p,float y0,float y1,float r0,float r1,float w){float t=clamp((p.y-y0)/(y1-y0),0.,1.);float ba=atan(p.z*1.2,p.x-200.);float r=mix(r0,r1,t)+w*t*sin(ba*16.)-3.;vec2 d=vec2(length(vec2(p.x-200.,p.z*1.2))-r,abs(p.y-(y0+y1)*.5)-(y1-y0)*.5+3.);return min(max(d.x,d.y),0.)+length(max(d,0.))-3.;}
+float tut(vec3 p,float y0,float y1,float r0,float r1,float w,float bl,float f,float ph){float t=clamp((p.y-y0)/(y1-y0),0.,1.);float ba=atan(p.z*f,p.x-200.);float r=mix(r0,r1,t)+bl*sin(2.83*t)+w*t*sin(ba*14.+ph)-3.;vec2 d=vec2(length(vec2(p.x-200.,p.z*f))-r,abs(p.y-(y0+y1)*.5)-(y1-y0)*.5+3.);return min(max(d.x,d.y),0.)+length(max(d,0.))-3.;}
 float hz3(vec2 u){return 9.+58.*sqrt(max(0.,1.-pow((u.x-200.)/73.,2.)-pow((u.y-152.)/64.,2.)));}
 float sg2(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.));}
 float strp(vec3 q,vec2 a,vec2 b,vec2 c){float d2=min(sg2(q.xy,a,b),sg2(q.xy,b,c));return (length(vec2(d2,(q.z-hz3(q.xy)-1.)*.6))-2.6)*.8;}
@@ -436,14 +437,14 @@ void zipper(vec3 p,float y0,float y1,float lift,bool op){
   if(!op){vline(p,200.,y0,y1,lift-1.,3.6,tp,0);vline(p,200.,y0,y1,lift+1.,2.2,zc,0);A(ell(p,vec3(200.,y0+10.,cz(200.,y0+10.)+lift+3.),vec3(4.4,8.,2.8)),vec3(1.));}
   else{for(int si=0;si<2+Z0;si++){float xx=200.+(float(si)*2.-1.)*30.;vline(p,xx,y0,y1,lift-3.,3.8,tp,0);vline(p,xx,y0,y1,lift-1.,2.2,zc,0);}A(ell(p,vec3(170.,y0+10.,cz(170.,y0+10.)+lift+1.),vec3(4.4,8.,2.8)),vec3(1.));}}
 float skirtZ(vec3 p,float y0,float y1,float r0,float r1,float f0,float f1){float t=clamp((p.y-y0)/(y1-y0),0.,1.);float r=mix(r0,r1,t)-3.;vec2 d=vec2(length(vec2(p.x-200.,p.z*mix(f0,f1,t)))-r,abs(p.y-(y0+y1)*.5)-(y1-y0)*.5+3.);return min(max(d.x,d.y),0.)+length(max(d,0.))-3.;}
-vec3 sm(vec3 c){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));if(mx-mn<.12){if(mx>.9)return vec3(.8,.82,.85);if(mx<.3)return vec3(.5,.52,.55);return vec3(.1,.1,.12);}return c*.6;}
+vec3 sm(vec3 c){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));if(mx-mn<.12){if(mx>.9)return vec3(.78,.8,.84);if(mx<.3)return vec3(.34,.35,.38);}return c*.6;}
 float bt(float z,float b){return b+14.*smoothstep(-6.,36.,z);}
 vec3 stp(vec3 c){return (min(c.r,min(c.g,c.b))>.9)?vec3(.8,.82,.86):vec3(1.);}
 void crotch(vec3 p,float pth,vec3 c){for(int gi=0;gi<6+Z0;gi++){float g0=352.+float(gi)*5.3333,g1=g0+5.3333;float t0=(pth+3.*smoothstep(345.,385.,g0))*(.75+.25*smoothstep(390.,360.,g0));float t1=(pth+3.*smoothstep(345.,385.,g1))*(.75+.25*smoothstep(390.,360.,g1));A(cap(p,vec3(200.,g0,pz(g0,t0)-.5),vec3(200.,g1,pz(g1,t1)-.5),1.8),sm(c));}}
 float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
   gD=1e5;gC=WH;gG=0.;
   vec3 q=vec3(200.+abs(p.x-200.),p.y,p.z);
-  gSt=1e5;if(uIt[4]==1){vec3 qs=q-uFt;bool wp=(uIt[3]==0||uIt[3]==6||uIt[3]==7||uIt[3]==10);gSt=max(max(abs(length(qs.xy-vec2(243.,410.))-37.)-(wp?13.:8.),qs.y-416.),(wp?18.:28.)-qs.z);}
+  gSt=1e5;
   float d;vec3 c;int k;
   bool hp=(uPass==3);bool cch=(uIt[10]>=0&&uOpen<.5);
   k=hp?((uIt[0]==10)?10:-1):uIt[0];c=uCl[0];gLc=0.;
@@ -573,7 +574,7 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
       A(ctsh(p,208.,344.,15.)-bm,c);A(slvT(q,.9,37.)-bm,c);Ar(length(vec2(length(vec2(p.x-200.,p.z*1.25))-66.,p.y-212.))-9.-bm,c);
       {float bx=(uOpen>.5)?164.:200.;for(int i=0;i<3+Z0;i++){float by=252.+float(i)*30.;A(ell(p,vec3(bx,by,cz(bx,by)+19.),vec3(7.,5.,4.)),c*.55);}}}
     else if(k==9){Ag2(ctsh(p,208.,328.,15.),c);Ag2(slvT(q,.82,36.),c);A(ctsh(p,314.,332.,16.),c*.7);
-      Ar(length(vec2(length(vec2(p.x-200.,p.z*1.25))-65.,p.y-212.))-7.,c*.7);A(length(vec2(length(vec2(p.x-200.,p.z*1.25))-60.,p.y-218.))-4.,vec3(1.,.45,.1));
+      Ar(length(vec2(length(vec2(p.x-200.,p.z*1.25))-65.,p.y-212.))-7.,c*.7);A(length(vec2(length(vec2(p.x-200.,p.z*1.25))-60.,p.y-218.))-4.,vec3(.1,.17,.4));
       zipper(p,226.,318.,16.,uOpen>.5);}
     else if(k==10){vec3 pc=plaid(p.xy,c);bool op=(uOpen>.5);float li=op?26.:20.,lb=op?26.:0.;
       float fl=sin(p.y*.11+sin(p.x*.05)*2.)*sin(p.x*.09+1.)+.55*sin(p.y*.23+p.x*.04)+.35*sin(p.x*.21-p.y*.05);pc*=(1.+.1*fl)*(1.-.18*smoothstep(300.,346.,p.y));Am(ctsh(p,208.,346.,15.)-1.3*fl,pc);Am(slvT(q,.92,37.)-1.1*fl,pc);
@@ -592,29 +593,28 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     if(k==3){Ag(smax(smin(tsh(p,322.,388.,8.),smax(rcone(q,vec3(243.,326.,14.),vec3(243.,392.,14.),16.,47.),q.y-392.,4.),14.),322.-p.y,3.),c);}
     else if(k==4){Ag(smax(smin(tsh(p,322.,394.,9.),smax(rcone(q,vec3(243.,326.,14.),vec3(243.,406.,14.),16.,53.),q.y-406.,4.),14.),322.-p.y,3.),c);}
     else if(k==5){A(skirt(p,322.,374.,76.,92.),mix(c,c*.8,step(.5,fract(p.x/14.))));}
-    else if(k==6){vec3 cc=mix(c*.82,c*1.12,.5+.5*sin(p.y*.3+p.x*.15)*sin(p.x*.45+1.));
+    else if(k==6){vec3 cc=c;
       Ag(smax(smin(tsh(p,322.,392.,8.),smax(rcone(q,vec3(243.,326.,14.),vec3(243.,396.,14.),24.,34.),q.y-396.,4.),14.),322.-p.y,3.),cc);
       Ag(tsh(p,322.,336.,10.),c*.9);Ag(length(p-vec3(200.,337.,cz(200.,337.)+13.))-3.2,vec3(.72));
       }
     else if(k==7){Ag(tsh(p,322.,392.,9.),c);Ag(tsh(p,322.,334.,11.),c*.9);Ag(bxs(q,vec3(232.,364.,cz(232.,364.)+9.),vec3(12.,13.,5.),2.),c*.93);Ag(bxs(q,vec3(232.,353.,cz(232.,353.)+11.),vec3(12.,3.5,4.),1.5),c*.8);}
     else if(k==0){Ag(tsh(p,322.,386.,6.),c);}
     else if(k==1){A(skirt(p,322.,400.,76.,102.),c);
-      for(int pj=0;pj<3+Z0;pj++){float px=(float(pj)-1.)*40.;for(int gi=0;gi<4+Z0;gi++){float g0=344.+float(gi)*15.,g1=g0+15.;float d0=px*(1.+(g0-344.)/60.*.3),d1=px*(1.+(g1-344.)/60.*.3);float R0=mix(76.,102.,(g0-322.)/78.),R1=mix(76.,102.,(g1-322.)/78.);A(cap(p,vec3(200.+d0,g0,sqrt(max(R0*R0-d0*d0,1.))/1.25+.8),vec3(200.+d1,g1,sqrt(max(R1*R1-d1*d1,1.))/1.25+.8),1.3),sm(c));}}if(uIt[2]<0)A(length(vec2(length(vec2(p.x-200.,p.z*1.28))-76.,p.y-324.))-4.,c*.78);}
+      for(int pj=0;pj<3+Z0;pj++){float px=(float(pj)-1.)*40.;for(int gi=0;gi<4+Z0;gi++){float sg=50./float(4+Z0);float g0=344.+float(gi)*sg,g1=g0+sg;float d0=px*(1.+(g0-344.)/60.*.3),d1=px*(1.+(g1-344.)/60.*.3);float R0=mix(76.,102.,(g0-322.)/78.),R1=mix(76.,102.,(g1-322.)/78.);A(cap(p,vec3(200.+d0,g0,sqrt(max(R0*R0-d0*d0,1.))/1.25+.8),vec3(200.+d1,g1,sqrt(max(R1*R1-d1*d1,1.))/1.25+.8),1.3),sm(c));}}if(uIt[2]<0)A(length(vec2(length(vec2(p.x-200.,p.z*1.28))-76.,p.y-324.))-4.,c*.78);}
     else if(k==8){float sd=ell(p,vec3(200.,298.,0.),vec3(82.,112.,64.));sd=smax(sd,322.-p.y,3.);sd=smax(sd,p.y-366.,4.);Ag(sd,c);}
-    else if(k==9){A(tut(p,318.,368.,76.,104.,5.),c*.9);A(tut(p,322.,358.,76.,112.,6.),c);A(tut(p,326.,346.,76.,120.,6.),mix(c,WH,.2));A(length(vec2(length(vec2(p.x-200.,p.z*1.28))-76.,p.y-322.))-4.,c*.7);}
-    else if(k==10){Ag(tsh(p,322.,388.,7.),c);float tth=(uIt[2]>=0)?9.:0.;float bz=shz(p.x,p.y,tth+3.)+1.;Ag(ext(rb(p.xy-vec2(200.,335.),vec2(28.,13.),6.),p.z-(bz-37.5),40.,1.5),c);
+    else if(k==9){A(tut(p,318.,374.,76.,100.,4.,9.,1.12,0.),c*.9);A(tut(p,326.,384.,78.,110.,7.,11.,1.12,.5),c);A(tut(p,336.,392.,80.,118.,9.,8.,1.1,1.1),mix(c,WH,.2));A(length(vec2(length(vec2(p.x-200.,p.z*1.28))-76.,p.y-322.))-4.,c*.7);}
+    else if(k==10){Ag(tsh(p,322.,388.,7.),c);float tth=(uIt[2]>=0)?9.:0.;float bz=shz(p.x,p.y,tth+3.)+1.;Ag(ext(rb(p.xy-vec2(200.,306.),vec2(32.,40.),9.),p.z-(bz-37.5),40.,1.5),c);Ag(ext(rb(p.xy-vec2(200.,306.),vec2(14.,8.),4.),p.z-(bz-35.),40.,1.5),c*.86);
       float dsh=ell(p,vec3(200.,298.,0.),vec3(76.+tth,106.+tth,58.+tth));
       Ag(smax(smax(smax(dsh-2.2,-dsh-30.,1.),abs(q.x-222.)-4.5,1.),smax(p.y-326.,205.-p.y,1.),2.),c);
-      A(length(vec3(q.x-222.,q.y-336.,q.z-shz(222.,336.,tth+3.)-5.))-3.2,GOLD);}
+      A(length(vec3(q.x-222.,q.y-276.,q.z-shz(222.,276.,tth+3.)-5.))-3.2,GOLD);}
     else {bool nt=(uIt[2]<0);float pt=nt?4.:2.2;vec3 cc=mix(c,c*.72,step(p.y,336.));Ag(tsh(p,322.,386.,pt),cc);
       if(nt){Ag(ext(rb(vec2(q.x-222.,q.y-348.),vec2(15.,13.),6.),q.z-cz(q.x,q.y)-5.,1.5,1.),c*.85);Ag(cap(p,vec3(200.,334.,cz(200.,334.)+5.),vec3(200.,362.,cz(200.,362.)+5.),1.4),GOLD);Ag(length(vec3(q.x-231.,q.y-338.,q.z-cz(q.x,q.y)-6.))-2.2,GOLD);}}
-    if(k<=8&&k!=1&&k!=5){float yh=390.;float hr=(k==3)?33.:((k==4)?37.:((k==6||k==7)?31.:29.));float pth=(k==0)?6.:((k==3)?8.:((k==4)?9.:((k==6)?8.:((k==7)?9.:7.))));float gs=(k==3||k==4)?334.:352.;float gl=(((k==8)?362.:384.)-gs)/6.;for(int gi=0;gi<6+Z0;gi++){float g0=gs+float(gi)*gl,g1=g0+gl;float t0=(pth+3.*smoothstep(345.,385.,g0))*(.75+.25*smoothstep(yh,yh-30.,g0));float t1=(pth+3.*smoothstep(345.,385.,g1))*(.75+.25*smoothstep(yh,yh-30.,g1));if(k==8){t0=8.;t1=8.;}A(cap(p,vec3(200.,g0,pz(g0,t0)-.5),vec3(200.,g1,pz(g1,t1)-.5),1.8),sm(c));}}
+    if((k<=8||k==10)&&k!=1&&k!=5){float yh=390.;float hr=(k==3)?33.:((k==4)?37.:((k==6||k==7)?31.:29.));float pth=(k==0)?6.:((k==3)?8.:((k==4)?9.:((k==6)?8.:((k==7)?9.:7.))));float gs=(k==3||k==4)?334.:352.;float gl=(((k==8)?362.:384.)-gs)/6.;for(int gi=0;gi<6+Z0;gi++){float g0=gs+float(gi)*gl,g1=g0+gl;float t0=(pth+3.*smoothstep(345.,385.,g0))*(.75+.25*smoothstep(yh,yh-30.,g0));float t1=(pth+3.*smoothstep(345.,385.,g1))*(.75+.25*smoothstep(yh,yh-30.,g1));if(k==8){t0=8.;t1=8.;}A(cap(p,vec3(200.,g0,pz(g0,t0)-.5),vec3(200.,g1,pz(g1,t1)-.5),1.8),sm(c));}}
   }
   gCy=0.;
   k=hp?-1:uIt[4];c=uCl[4];gLc=4.;vec3 qS=q;q-=uFt;float shc=(uIt[11]>=0)?382.:((uIt[3]>=0&&uIt[3]!=1&&uIt[3]!=5&&uIt[3]!=9)?((uIt[3]==8)?364.:388.):0.);
   if(k>=0){
     if(k==0){A(ell(q,vec3(243.,402.,24.),vec3(39.,23.,41.)),c);A(ell(q,vec3(243.,421.,24.),vec3(41.,6.,43.)),WH);}
-    else if(k==1){gLc=13.;A(ell(q,vec3(243.,419.,22.),vec3(38.,5.,42.)),c*.8);Ap(min(max(length(vec2(length(q.xy-vec2(243.,410.))-37.,q.z-34.))-3.2,q.y-410.),max(length(vec2(abs(q.x-243.)-37.,q.z-34.))-3.2,max(410.-q.y,q.y-415.))),c);}
     else if(k==2){d=smin(ell(q,vec3(243.,402.,16.),vec3(35.,22.,36.)),rcone(q,vec3(243.,392.,10.),vec3(243.,366.,10.),30.,28.),9.);d=smax(d,bt(q.z,370.)-q.y,2.5);if(shc>0.)d=smax(d,((uIt[3]==8)?shc:max(shc,392.))-q.y,6.);A(d,c);if(shc<=0.)A(length(vec2(length(vec2(q.x-243.,q.z-10.))-28.,q.y-bt(q.z,370.)))-3.4,c*.8);A(ell(q,vec3(243.,420.,16.),vec3(38.,8.,38.)),c*.45);}
     else if(k==3){d=smin(ell(q,vec3(243.,402.,16.),vec3(35.,22.,36.)),rcone(q,vec3(243.,392.,10.),vec3(243.,350.,10.),30.,27.),9.);d=smax(d,bt(q.z,370.)-q.y,2.5);if(shc>0.)d=smax(d,((uIt[3]==8)?shc:max(shc,392.))-q.y,6.);Ag2(d,c);
       if(shc<=0.){Ag2(length(vec2(length(vec2(q.x-243.,q.z-10.))-28.,q.y-bt(q.z,370.)))-3.4,c*.7);
@@ -862,7 +862,7 @@ function layersSvg(){const L=Object.fromEntries(CATS.map(x=>[x.id,layerParts(x)]
 let bearOK=false,bearKey='',fullKey='',renderTok=0,idleT=0;
 function hex3(h){const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}
 function setU(W,H,sh){
-  const [,c,o]=BEAR[st.bear],its=CATS.map(x=>st.sel[x.id]==null?-1:st.sel[x.id]),cls=CATS.map(x=>st.col[x.id]);
+  const [,c,o]=BEAR[st.bear],its=CATS.map(x=>st.sel[x.id]==null?-1:(x.id==='shoe'&&st.sel[x.id]>=1?st.sel[x.id]+1:st.sel[x.id])),cls=CATS.map(x=>st.col[x.id]);
   gl.useProgram(GP);gl.viewport(0,0,W,H);
   gl.uniform3fv(GU.uC,new Float32Array(hex3(c)));
   gl.uniform1f(GU.uL,95/(o*o));gl.uniform1f(GU.uK,1-(1-o)*.7);gl.uniform1f(GU.uSh,sh);gl.uniform2f(GU.uRes,W,H);gl.uniform1f(GU.uAng,st.ang||0);
@@ -872,7 +872,7 @@ function setU(W,H,sh){
 function runPass(ps){gl.uniform1i(GU.uPass,ps);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)}
 function drawBear(quick){
   if(!bearOK)return;
-  const [,c,o]=BEAR[st.bear],its=CATS.map(x=>st.sel[x.id]==null?-1:st.sel[x.id]),cls=CATS.map(x=>st.col[x.id]);
+  const [,c,o]=BEAR[st.bear],its=CATS.map(x=>st.sel[x.id]==null?-1:(x.id==='shoe'&&st.sel[x.id]>=1?st.sel[x.id]+1:st.sel[x.id])),cls=CATS.map(x=>st.col[x.id]);
   const ang=st.ang||0;const needH=its[1]>=0||its[0]===10;
   const key=c+o+its.join()+cls.join()+st.pose+st.coatOpen+'|'+ang.toFixed(3);
   const same=(key===bearKey);
