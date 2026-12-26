@@ -538,7 +538,7 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
       A(tsh(p,208.,340.,6.),cc);A(slv(q,.9),c);A(length(vec2(length(vec2(p.x-200.,p.z*1.3))-53.,p.y-217.))-5.5,c*.9);A(tsh(p,334.,342.,9.),c*.85);
       A(tsh(p,322.,388.,6.)+1.8*exp(-(p.x-200.)*(p.x-200.)/36.)*smoothstep(346.,368.,p.y),c);crotch(p,6.,c);
       if(!cch)zipper(p,226.,332.,7.5,false);
-      for(int gi=0;gi<6+Z0;gi++){float g0=336.+float(gi)*9.,g1=g0+9.;float x0=62.+(g0-336.)/54.*6.,x1=62.+(g1-336.)/54.*6.;A(cap(q,vec3(200.+x0,g0,shz(200.+x0,g0,9.)),vec3(200.+x1,g1,shz(200.+x1,g1,9.)),2.),stp(c));}}
+      for(int gi=0;gi<6+Z0;gi++){float sg=34./float(6+Z0);float g0=336.+float(gi)*sg,g1=g0+sg;float u0=(g0-298.)/113.,u1=(g1-298.)/113.;float x0=.86*83.*sqrt(max(1.-u0*u0,0.)),x1=.86*83.*sqrt(max(1.-u1*u1,0.));A(cap(q,vec3(200.+x0,g0,shz(200.+x0,g0,8.)),vec3(200.+x1,g1,shz(200.+x1,g1,8.)),2.),stp(c));}}
     else if(k==7){vec3 cc=c;float vv=290.-p.y;if(p.z>10.&&p.y<292.&&abs(p.x-200.)<vv*.26)cc=mix(WH,vec3(.78,.86,.97),step(.9,min(c.r,min(c.g,c.b))));
       A(tsh(p,208.,346.,7.),cc);A(slvT(q,.9,33.),c);Ar(length(vec2(length(vec2(p.x-200.,p.z*1.25))-60.,p.y-213.))-6.5,c*.9);
       if(!cch){A(ext(sdTr(q.xy,vec2(220.,212.),vec2(244.,232.),vec2(204.,290.)),p.z-cz(p.x,p.y)-9.,2.5,1.8),c*.8);
@@ -790,13 +790,13 @@ void main(){gCA=cos(uAng);gSA=sin(uAng);bool wt=(uIt[2]>=0||uIt[11]>=0);nOff=(uI
   float md=1e9;vec3 pm=vec3(xy,0.);
   if(xy.x>10.&&xy.x<390.&&xy.y>0.&&xy.y<440.){
     float z=170.;
-    for(int i=0;i<100;i++){vec3 p=vec3(xy,z);float d=map(p);if(d<md){md=d;pm=p;}if(d<.1)break;z-=d*.9;if(z<-170.)break;}
+    for(int i=0;i<140;i++){vec3 p=vec3(xy,z);float d=map(p);if(d<md){md=d;pm=p;}if(d<.1)break;z-=d*.68;if(z<-170.)break;}
   }
   float a=1.-smoothstep(.1,.9,md);
   bool head=xy.y<CUT;
   vec4 outc=vec4(0.);
   if(a>0.){
-    vec3 p=pm,rd=vec3(0.,0.,-1.),n;float dbb=(uPass==3)?occH(p):bmap(p);float gb=gB;float dcc=cmap(p);vec3 gcc=gC;float ggl=gG;float gl0=gL;bool acc=(gl0<1.5||(gl0>4.5&&gl0<9.5)||gl0>11.5);bool isC=(uPass==3)||dcc<dbb+.4;n=norX(p,isC);if(isC&&(abs(gl0-11.)<.5||abs(gl0-3.)<.5)){float wh=smoothstep(372.,392.,p.y);n=normalize(vec3(n.x,mix(n.y,min(n.y,0.),wh),n.z));}vec3 Cm=isC?gcc:C;float lum=dot(Cm,vec3(.3,.59,.11));Cm=mix(Cm,vec3(.46,.46,.52),clamp((.32-lum)*4.,0.,1.)*.78*((isC&&ggl<-2.5)?0.:1.));float wsel=0.;if(isC){float mxc=max(Cm.r,max(Cm.g,Cm.b)),mnc=min(Cm.r,min(Cm.g,Cm.b));wsel=smoothstep(.8,.96,lum)*(1.-smoothstep(.08,.22,mxc-mnc));Cm*=1.-.06*wsel;}float lowK=.15*smoothstep(322.,352.,p.y)+.7*smoothstep(372.,400.,p.y);float wz=wsel*max(lowK,1.-smoothstep(235.,275.,p.y));
+    vec3 p=pm,rd=vec3(0.,0.,-1.),n;float dbb=(uPass==3)?occH(p):bmap(p);float gb=gB;float dcc=cmap(p);vec3 gcc=gC;float ggl=gG;float gl0=gL;bool acc=(gl0<1.5||(gl0>4.5&&gl0<9.5)||gl0>11.5);bool isC=(uPass==3)||dcc<dbb+.4;n=norX(p,isC);vec3 Cm=isC?gcc:C;float lum=dot(Cm,vec3(.3,.59,.11));Cm=mix(Cm,vec3(.46,.46,.52),clamp((.32-lum)*4.,0.,1.)*.78*((isC&&ggl<-2.5)?0.:1.));float wsel=0.;if(isC){float mxc=max(Cm.r,max(Cm.g,Cm.b)),mnc=min(Cm.r,min(Cm.g,Cm.b));wsel=smoothstep(.8,.96,lum)*(1.-smoothstep(.08,.22,mxc-mnc));Cm*=1.-.06*wsel;}float lowK=.15*smoothstep(322.,352.,p.y)+.7*smoothstep(372.,400.,p.y);float wz=wsel*max(lowK,1.-smoothstep(235.,275.,p.y));
     vec3 Cs2=min(Cm+.1*(1.-Cm),vec3(1.));
     vec3 rr=refract(rd,n,1./1.45);if(dot(rr,rr)<.5)rr=rd;
     vec3 q=p+rr;float t=1.;
@@ -822,9 +822,9 @@ void main(){gCA=cos(uAng);gSA=sin(uAng);bool wt=(uIt[2]>=0||uIt[11]>=0);nOff=(uI
     if(isC)col*=(.7+.45*clamp(dot(n,L)*.5+.5,0.,1.)+wsel*lowK*.25*(1.-clamp(dot(n,L)*.5+.5,0.,1.)))*mix(1.,.82,pow(1.-nv,2.));
     if(isC)col*=mix(1.,.84+.2*clamp(dot(n,L)*.5+.5,0.,1.),wsel*(1.-.8*lowK));
     if(isC)col*=1.-.14*wsel*smoothstep(322.,345.,p.y)*(1.-smoothstep(372.,400.,p.y))*n.x*n.x;
-    float aoA[2];for(int i=0;i<2+Z0;i++){float rr_=(i==0)?9.:16.;vec3 na=isC?normalize(vec3(n.x,min(n.y,0.),n.z)):n;float av=(isC?cmap(p+na*rr_):bmap(p+na*rr_))/rr_;aoA[i]=(av<0.)?.85:clamp(av,0.,1.);}float aoF=isC?smoothstep(340.,372.,p.y):0.;float ao=mix(aoA[0],1.,aoF);spec*=1.-smoothstep(.8,2.4,gb);float ao2=mix(aoA[1],1.,aoF);col=col-vec3(spec)*(1.-pow(ao2,3.));col*=mix(mix(.55,.7,wsel)+.15*wz,1.,ao);if(isC)col*=mix(1.,mix(.84,1.,ao),wsel*(1.-.85*wz));
+    float aoA[2];for(int i=0;i<2+Z0;i++){float rr_=(i==0)?9.:16.;aoA[i]=clamp((isC?cmap(p+n*rr_):bmap(p+n*rr_))/rr_,0.,1.);}float ao=aoA[0];spec*=1.-smoothstep(.8,2.4,gb);float ao2=aoA[1];col=col-vec3(spec)*(1.-pow(ao2,3.));col*=mix(mix(.55,.7,wsel)+.15*wz,1.,ao);if(isC)col*=mix(1.,mix(.84,1.,ao),wsel*(1.-.85*wz));
     col=mix(col,col*vec3(.58)+vec3(spec)*.5,em);
-    if(isC&&ggl>.5){col*=mix(1.,mix(.82,.94,wsel*lowK),smoothstep(.15,.7,n.y));vec3 nh=normalize(vec3(n.x,n.y*.15,n.z));float s1=pow(max(dot(nh,normalize(vec3(-.42,0.,.91))),0.),70.);float s2=pow(max(dot(nh,normalize(vec3(.55,0.,.84))),0.),90.);float hv=(ggl>1.5)?1.:smoothstep(322.,334.,p.y)*(1.-.5*smoothstep(372.,400.,p.y));col+=vec3((.85*s1+.35*s2)*hv*(1.-.4*clamp(lum*1.3,0.,1.)));}if(isC)col=max(col,wsel*vec3(.62,.64,.68));col=pow(clamp(col,0.,1.5),vec3(.95));
+    if(isC&&ggl>.5){col*=mix(1.,mix(.82,.94,wsel*lowK),smoothstep(.15,.7,n.y));vec3 nh=normalize(vec3(n.x,n.y*.15,n.z));float s1=pow(max(dot(nh,normalize(vec3(-.42,0.,.91))),0.),70.);float s2=pow(max(dot(nh,normalize(vec3(.55,0.,.84))),0.),90.);float hv=(ggl>1.5)?1.:smoothstep(322.,334.,p.y)*(1.-.5*smoothstep(372.,400.,p.y));col+=vec3((.85*s1+.35*s2)*hv*(1.-.4*clamp(lum*1.3,0.,1.)));}col=pow(clamp(col,0.,1.5),vec3(.95));
     float vis=(uPass==2)?1.-smoothstep(2.5,6.,armD(p)):((uPass==1)?1.-smoothstep(-3.,3.,headD(p)-bodyD(p)):1.);
     float occl=(uPass==3&&(gSA!=0.||gCA!=1.)&&dbb<dcc-.01)?0.:1.;
     outc=vec4(col,a*vis*occl);
