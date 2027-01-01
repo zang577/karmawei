@@ -85,6 +85,7 @@ background:radial-gradient(420px 420px at 12% 6%,#ffffff 0,transparent 70%),radi
     <h2>服飾配件</h2>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
+    <div id="jtxt" style="display:none;margin-top:12px;gap:10px"><label style="flex:1;min-width:0" class="mut">上排文字<input id="jt" type="text" maxlength="8" oninput="vtype('jt',this)" onchange="ui()" style="width:100%"></label><label style="flex:1;min-width:0" class="mut">中間數字<input id="jn" type="text" inputmode="numeric" maxlength="3" oninput="vtype('jn',this)" onchange="ui()" style="width:100%"></label></div>
     <div id="vtxt" style="display:none;margin-top:12px;gap:10px">
       <label style="flex:1;min-width:0" class="mut">左邊文字<input id="vl" type="text" maxlength="8" autocomplete="off" oninput="vtype('vl',this)" onchange="ui()" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 12px;font:16px inherit;font-size:16px;border:1px solid #c9ccd2;border-radius:12px;background:#fff;color:#333"></label>
       <label style="flex:1;min-width:0" class="mut">右邊文字<input id="vr" type="text" maxlength="8" autocomplete="off" oninput="vtype('vr',this)" onchange="ui()" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 12px;font-size:16px;border:1px solid #c9ccd2;border-radius:12px;background:#fff;color:#333"></label>
@@ -390,7 +391,7 @@ if(t===13)o+=L('M150 322H250','#bf1f2e',12)+L('M176 214L222 300','#888',6);
 return o}));
 const DEF={bottom:[11,'#3f63a6'],shoe:[10,'#1f4590'],back:[7,'#26262b'],suit:[8,'#f6d62a']};
 const POSES=[['站立',[277,292,30]],['萬歲',[290,226,26]],['打招呼',[296,252,36]],['抱胸',[238,306,62]],['坐下',[268,297,34],[12,-20,39]]];
-const st={bear:0,cat:0,sel:{},col:{},pose:0,coatOpen:false,vl:'職務姓名',vr:'單位名稱'};
+const st={bear:0,cat:0,sel:{},col:{},pose:0,coatOpen:false,jt:'BEARS',jn:'6',vl:'職務姓名',vr:'單位名稱'};
 CATS.forEach((c,i)=>{st.sel[c.id]=null;st.col[c.id]=P[0]});st.cat=2;
 
 const TRN={hat:'translate(200 7) scale(.88 1) translate(-200 0)',face:'translate(0 3)',neck:'translate(0 -30)',held:'translate(-24 -20)',scarf:'translate(200 0) scale(.82 1) translate(-200 0)'};
@@ -447,7 +448,7 @@ float cl_(float d){return (gLc==2.||gLc==3.||gLc==10.||gLc==11.)?max(d,-gSt):d;}
 float gCy=0.,gPy=0.;
 void A(float d,vec3 c){d=cl_(max(d,gCy-gPy));if(d<gD){gD=d;gC=c;gG=0.;gL=gLc;}}
 void Ar(float d,vec3 c){float g0=gLc;gLc=12.;A(d,c);gLc=g0;}
-void Ak(float d,vec3 c){float g0=gD;A(d,c);if(gD<g0&&dot(c,vec3(.3,.59,.11))<.3)gG=-3.;}
+void Ak(float d,vec3 c){float g0=gD;A(d,c);}
 void Ag(float d,vec3 c){d=cl_(max(d,gCy-gPy));if(d<gD){gD=d;gC=c;gG=1.;gL=gLc;}}
 void Ap(float d,vec3 c){if(d<gD+5.){gD=min(gD,d);gC=c;gG=0.;gL=gLc;}}
 void Ag2(float d,vec3 c){d=cl_(max(d,gCy-gPy));if(d<gD){gD=d;gC=c;gG=2.;gL=gLc;}}
@@ -583,8 +584,7 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
       A(tor(p,vec3(200.,97.,6.),53.,2.5),GOLD);A(ell(p,vec3(200.,84.,59.),vec3(10.,11.,4.)),GOLD);}
     else if(k==26){float d2=max(abs(p.x-200.)-(42.+(96.-p.y)*.3),max(58.-p.y,p.y-96.));A(ext(d2,p.z-22.,15.,3.),c);vec3 rd=vec3(.9,.1,.12);
       A(bxs(p,vec3(200.,76.,42.),vec3(4.,12.,2.),1.),rd);A(bxs(p,vec3(200.,76.,42.),vec3(12.,4.,2.),1.),rd);}
-    else if(k==27){A(ext(sdTr(p.xy,vec2(200.,32.),vec2(150.,92.),vec2(250.,92.)),p.z-30.,13.,2.),c);A(ext(sdTr(p.xy,vec2(128.,82.),vec2(200.,100.),vec2(178.,104.)),p.z-45.,4.,1.),c*.9);
-      A(ext(sdTr(p.xy,vec2(272.,82.),vec2(222.,104.),vec2(200.,100.)),p.z-45.,4.,1.),c*.9);A(bxs(p,vec3(200.,97.,40.),vec3(48.,9.,7.),2.),c*.95);A(cap(p,vec3(200.,36.,45.),vec3(200.,88.,45.),1.2),c*.75);}
+    else if(k==27){float a_=sdTr(p.xy,vec2(200.,32.),vec2(150.,94.),vec2(250.,94.)),b_=min(sdTr(p.xy,vec2(124.,80.),vec2(276.,80.),vec2(246.,106.)),sdTr(p.xy,vec2(124.,80.),vec2(246.,106.),vec2(154.,106.)));A(ext(min(a_,b_),p.z-32.,13.,3.),c);}
     k=-1;}
   if(k==15){float b=ell(vec3(p.x,p.y+pow((p.x-200.)/88.,2.)*18.,p.z),vec3(200.,98.,6.),vec3(90.,7.,68.));A(b,c);
     float cr=smax(smax(ell(p,vec3(200.,82.,6.),vec3(48.,36.,44.)),p.y-97.,2.),14.-length(p-vec3(200.,36.,6.)),6.);A(cr,c);A(cylY(p,vec3(200.,90.,6.),47.,5.,2.),c*.55);k=-1;}
@@ -617,8 +617,8 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     float hb=max(max(abs(r)-3.2,abs(p.z-6.)-5.),p.y-148.);
     if(k==7){A(max(max(abs(r)-4.,abs(p.z-6.)-22.),p.y-122.),c);for(int i=0;i<2+Z0;i++){float x=186.+float(i)*28.;A(ell(p,vec3(x,82.,28.),vec3(15.,11.,9.)),c);}}
     else if(k==8){A(ell(p,vec3(232.,100.,38.),vec3(21.,15.,13.)),c);A(length(p-vec3(246.,82.,42.))-11.,c);A(ell(p,vec3(258.,84.,47.),vec3(9.,4.,6.)),vec3(.95,.5,.1));A(length(p-vec3(248.,79.,52.))-2.,vec3(.05));}
-    else if(k==9||k==11){A(hb,c*.85);if(k==9){for(int i=0;i<2+Z0;i++){float e=float(i)*2.-1.;vec3 t=vec3(200.+e*48.,38.,6.);A(cap(p,vec3(200.+e*30.,86.,6.),t,2.2),vec3(.7));A(length(p-t)-10.,c);}}
-      else{vec3 m=vec3(200.,45.,8.);A(max(max(abs(length(p.xy-m.xy)-15.)-5.,abs(p.z-8.)-5.),-max(m.x-p.x,p.y-m.y)),c);A(cap(p,vec3(200.,58.,8.),vec3(200.,68.,8.),5.),c);A(length(p-vec3(200.,80.,8.))-6.,c);}}
+    else if(k==9){A(hb,c*.85);for(int i=0;i<2+Z0;i++){float e=float(i)*2.-1.;vec3 t=vec3(200.+e*48.,38.,6.);A(cap(p,vec3(200.+e*30.,86.,6.),t,2.2),vec3(.7));A(length(p-t)-10.,c);}}
+    else if(k==11){A(hb,c*.85);float d_=min(seg2(p.xy,vec2(184.,32.),vec2(188.,20.)),min(seg2(p.xy,vec2(188.,20.),vec2(200.,15.)),min(seg2(p.xy,vec2(200.,15.),vec2(212.,20.)),min(seg2(p.xy,vec2(212.,20.),vec2(216.,31.)),min(seg2(p.xy,vec2(216.,31.),vec2(201.,45.)),seg2(p.xy,vec2(201.,45.),vec2(200.,55.)))))));A(length(vec2(d_,p.z-8.))-6.,c);A(length(p-vec3(200.,70.,8.))-7.,c);}
     else if(k==10){for(int i=0;i<3+Z0;i++){float e=float(i)-1.;vec3 m=vec3(200.+e*42.,90.+abs(e)*12.,34.);vec3 u=p-m;A(max(length(u.yz)-13.,abs(u.x)-18.),c);A(max(length(u.yz)-6.,abs(u.x)-19.5),c*.5);}}
     else if(k==12){A(cap(p,vec3(200.,88.,10.),vec3(200.,56.,10.),3.5),vec3(.95,.8,.3));A(ell(p,vec3(174.,54.,10.),vec3(27.,4.,8.)),c);A(ell(p,vec3(226.,54.,10.),vec3(27.,4.,8.)),c);A(length(p-vec3(200.,54.,10.))-6.,GOLD);}
     else if(k==13){vec3 b=vec3(276.,112.,44.);A(smin(length(p-b)-12.,rcone(p,b,b+vec3(-4.,-26.,0.),10.,1.),4.),c);A(length(p-b-vec3(-4.,-2.,11.))-3.,WH);}
@@ -637,22 +637,22 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
 
   }
   k=hp?-1:uIt[2];c=uCl[2];gLc=2.;
-  if(k>=20){int t=k-20;float x=p.x-200.,y=p.y;vec3 col=c,lt=mix(c,WH,.85);
+  if(k>=20){int t=k-20;float x=p.x-200.,y=p.y;bool wc=min(c.r,min(c.g,c.b))>.8;vec3 col=c,lt=wc?vec3(.4,.55,.8):mix(c,WH,.85);
     if(t==0){vec2 g=abs(mod(p.xy,8.)-4.);col=mix(c,uC,max(g.x,g.y)>3.?.1:.55);}
-    else if(t==1){vec2 a=vec2(x*1.4+y,x*1.4-y)/44.;col=mod(floor(a.x)+floor(a.y),2.)<.5?c:mix(c,WH,.45);vec2 f=abs(fract(a+.5)-.5);if(min(f.x,f.y)<.04)col=WH;}
+    else if(t==1){vec2 a=vec2(x*1.4+y,x*1.4-y)/44.;col=mod(floor(a.x)+floor(a.y),2.)<.5?c:mix(c,lt,.5);vec2 f=abs(fract(a+.5)-.5);if(min(f.x,f.y)<.04)col=wc?lt:WH;}
     else if(t==2){vec2 g=mod(vec2(x,y-252.),26.)-13.;if(y>250.&&y<302.&&length(g)<10.&&(min(abs(g.x),abs(g.y))<1.8||abs(abs(g.x)-abs(g.y))<1.8))col=lt;
       if(abs(y-240.-abs(mod(x,16.)-8.))<2.5||abs(y-312.-abs(mod(x,16.)-8.))<2.5)col=lt;}
     else if(t==3)col=mod(floor(x/17.)+floor(y/17.),2.)<.5?c:lt;
     else if(t==4){vec2 g=mod(vec2(x+step(.5,fract(y/40.))*10.,y),20.)-10.;if(length(g)<4.5)col=lt;}
     else if(t==5||t==6||t==13){float sz=t==13?40.:26.;vec2 g=mod(vec2(x+mod(floor(y/sz),2.)*sz*.5,y),sz)-sz*.5;float r=length(g),a=atan(g.x,-g.y);
-      if(r<sz*.24*(1.+.4*cos(5.*a)))col=t==6?vec3(1.,.85,.3):lt;if(t!=6&&r<sz*.08)col=vec3(1.,.8,.15);if(t==13&&abs(length(g-vec2(14.,12.))-7.)<3.)col=vec3(.2,.6,.3);}
+      if(t==5){if(length(vec2(r-5.5,(mod(a,1.2566)-.628)*r))<4.)col=wc?vec3(.95,.5,.65):mix(c,WH,.8);}else if(r<sz*.24*(1.+.4*cos(5.*a)))col=t==6?((c.r>.8&&c.g>.55&&c.b<.5)?vec3(.55,.22,.02):vec3(1.,.85,.3)):lt;if(t!=6&&r<sz*.08)col=vec3(1.,.8,.15);if(t==13&&abs(length(g-vec2(14.,12.))-7.)<3.)col=vec3(.2,.6,.3);}
     else if(t==7)col=.55+.4*cos(6.283*(floor((y-208.)/18.)/7.-vec3(0.,.33,.67)));
     else if(t==8){if(sin(x*.09+2.*sin(y*.07))*sin(y*.1+2.*sin(x*.06))>.3)col=vec3(.08);}
     else if(t==9){if(abs(y-250.-9.*sin(x*.13))<3.)col=vec3(.9,.2,.25);if(abs(y-292.-13.*sin(x*.08+2.))<3.)col=vec3(.15,.45,.9);if(abs(length(vec2(x-18.,y-325.))-12.)<3.)col=vec3(1.,.7,.1);
       if(abs(y-318.+abs(mod(x,22.)-11.))<2.5&&x<-4.)col=vec3(.2,.65,.3);}
     else if(t==11){if(y>246.&&fract(y/17.)>.5)col=c;else if(y>234.)col=WH;}
-    else if(t==15){if(abs(abs(x)-38.-(y-280.)*(y-280.)*.002)<5.)col=mix(c,WH,.6);}
-    else if(t==16){if(y>270.&&y<298.)col=WH;if(y>298.&&y<308.)col=vec3(.1);}
+    else if(t==15){if(abs(abs(x)-38.-(y-280.)*(y-280.)*.002)<5.)col=lt;}
+    else if(t==16){if(y>270.&&y<298.)col=wc?lt:WH;if(y>298.&&y<308.)col=vec3(.1);}
     else if(t==17){if(y>322.)col=WH;if(abs(y-336.)<3.5)col=vec3(.1);}
     else if(t==18){float h=fract(sin(dot(floor(p.xy/5.),vec2(12.9,78.2)))*437.5);col=h>.9?WH:c*(.65+.6*h);}
     else if(t==19)col=mix(c*.6,vec3(1.),pow(.5+.5*sin(p.x*.08+y*.04),3.));
@@ -662,7 +662,7 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     if(t==17||t==19)d=smax(d,min(p.z-6.,36.-length(vec2(x,y-208.))),1.5);
     float sl=(t==1||t==14||t==17||t==19)?0.:((t==0||t==2||t==6||t==10||t==11||t==12||t==15)?.95:.5);
     if(sl>0.)d=min(d,slvT(q,sl,35.));
-    if(t==18||t==19)Ag2(d,col);else if(t==15)Ag(d,col);else Ak(d,col);
+    if(t==18||t==19)Ag2(d,col);else if(t==15||t==12)Ag(d,col);else Ak(d,col);
     float neck=length(vec2(length(vec2(x,p.z*1.25))-54.,y-216.));
     if(t==10){A(neck-7.,c);A(cap(p,vec3(200.,220.,cz(200.,220.)+11.),vec3(200.,348.,cz(200.,348.)+11.),2.),GOLD);
       for(int i=0;i<4+Z0;i++){float by=240.+float(i)*28.,z=cz(200.,by)+12.;A(min(cap(p,vec3(184.,by,z),vec3(216.,by,z),2.6),min(length(p-vec3(184.,by,z))-4.,length(p-vec3(216.,by,z))-4.)),GOLD);}}
@@ -674,11 +674,11 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     if(t==16)zipper(p,214.,346.,11.,false);
     if(t==17){A(length(vec2(length(p.xy-vec2(200.,208.))-37.,p.z-cz(p.x,y)-9.))-4.,WH);}
     k=-1;}
-  if(k==17){A(tsh(p,208.,350.,9.),mix(c,WH,step(abs(abs(p.x-200.)-52.),3.5)*step(262.,p.y)));A(cap(q,vec3(234.,218.,cz(234.,218.)+9.),vec3(200.,250.,cz(200.,250.)+10.),4.),WH);
-    float z_=cz(200.,292.)+10.;
-    Ag(min(cap(p,vec3(186.,272.,z_),vec3(216.,272.,z_),4.),cap(p,vec3(216.,272.,z_),vec3(194.,316.,z_),4.)),WH);k=-1;}
+  if(k==17){vec3 pu=vec3(.33,.15,.52);A(tsh(p,208.,352.,9.),c);
+    float nk=length(vec2(length(vec2(p.x-200.,p.z*1.25))-54.,p.y-216.));A(nk-6.5,WH);A(length(vec2(length(vec2(p.x-200.,p.z*1.25))-49.,p.y-212.))-5.,pu);
+    A(slvT(q,.14,35.5),pu);A(slvT(q,.08,36.8),WH);k=-1;}
   if(k==18){A(tsh(p,238.,354.,11.)-.6*knit(p.xy),c);A(smax(slvT(q,.95,36.),240.-p.y,3.),c);A(length(vec2(length(vec2(p.x-200.,p.z*1.2))-75.,p.y-240.))-7.,c*.85);k=-1;}
-  if(k==19){float a_=atan(p.y-285.,p.x-200.),r_=length(p.xy-vec2(200.,285.));A(min(tsh(p,208.,350.,10.),slvT(q,.5,36.)),mix(c,WH,.5+.5*sin(r_*.17+a_*3.)));k=-1;}
+  if(k==19){float a_=atan(p.y-285.,p.x-200.),r_=length(p.xy-vec2(200.,285.));A(min(tsh(p,208.,350.,10.),slvT(q,.5,36.)),mix(c,min(c.r,min(c.g,c.b))>.8?vec3(.4,.55,.8):WH,.5+.5*sin(r_*.17+a_*3.)));k=-1;}
   if(k>=0){
     if(k==16){A(tsh(p,208.,350.,10.),c);A(slvT(q,.95,35.),c);A(tsh(p,340.,356.,11.5),c*.86);
       A(length(vec2(length(vec2(p.x-200.,p.z*1.3))-54.,p.y-217.))-6.,c*.86);
@@ -701,6 +701,8 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     else {}
   }
   k=hp?-1:uIt[11];c=uCl[11];gLc=11.;
+  if(k==24){A(ctsh(p,208.,372.,15.),c);A(slvT(q,.85,36.),c);Ar(length(vec2(length(vec2(p.x-200.,p.z*1.25))-65.,p.y-212.))-9.,c*.82);
+    A(ctsh(p,296.,312.,18.),c*.6);for(int i=0;i<2+Z0;i++){float e=float(i)*2.-1.;A(cap(p,vec3(200.,304.,cz(200.,304.)+20.),vec3(200.+e*14.,350.,cz(200.+e*14.,350.)+19.),4.),c*.6);A(cap(q,vec3(222.,214.,cz(222.,214.)+14.),vec3(200.,300.,cz(200.,300.)+16.),5.),c*.6);}k=-1;}
   if(k>=10){int t=k-10;float x=p.x-200.,y=p.y;vec3 col=c,lt=mix(c,WH,.8),bl=vec3(.08),rd=vec3(.75,.1,.15);
     bool pt=(t==0||t==1||t==3||t==4||t==8||t==13),hd_=(uIt[0]<0&&uIt[1]<0);
     if(t==0&&y>350.)col=bl;
@@ -708,13 +710,13 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     if(t==3&&(abs(y-304.)<5.||abs(y-380.)<5.))col=vec3(.95,.95,.2);
     if(t==4&&(abs(abs(x)-42.)<5.||abs(y-276.)<9.))col=WH;
     float d=tsh(p,208.,pt?362.:(t==11?262.:338.),9.);
-    if(pt)d=smin(ell(p,vec3(200.,356.,10.),vec3(40.,33.,37.)),smin(d,smax(rcone(q,vec3(243.,342.,14.),vec3(243.,394.,14.),18.,31.),q.y-(uFt.y<-5.?392.:400.),4.),10.),8.);
+    if(pt)d=smin(ell(p,vec3(200.,369.,6.),vec3(47.,30.,49.)),smin(d,smax(rcone(q,vec3(243.,342.,14.),vec3(243.,400.,14.),18.,31.),q.y-(uFt.y<-5.?398.:406.),4.),10.),8.);
     vec4 sk=t==2?vec4(318.,394.,80.,88.):t==5?vec4(318.,370.,80.,90.):t==6?vec4(310.,368.,74.,104.):t==7?vec4(312.,402.,74.,118.):t==9?vec4(310.,358.,76.,104.):t==10?vec4(314.,404.,78.,94.):t==11?vec4(258.,402.,66.,112.):vec4(316.,402.,80.,96.);
     if(!pt)d=min(d,skirtZ(p,sk.x,sk.y,sk.z,sk.w,1.25,1.1));
     Ak(d,col);
     if(t!=6)Ak(slvT(q,t==9?.4:.95,35.),t==0?bl:(t==11?lt:c));
     if((t==0||t==1)&&hd_){float hd=ell(p,vec3(200.,150.,4.),vec3(85.,79.,68.));float h_=abs(hd)-3.;h_=smax(h_,p.z-30.,3.);h_=smax(h_,y-222.,3.);Ak(h_,col);
-      if(t==0){Ak(length(q-vec3(262.,96.,2.))-27.,bl);Ak(ell(q,vec3(224.,93.,33.),vec3(13.,9.,6.)),bl);A(length(q-vec3(222.,92.,39.))-3.,WH);}
+      if(t==0){Ak(length(q-vec3(262.,96.,2.))-27.,bl);}
       else{Ak(ell(q,vec3(281.,118.,6.),vec3(20.,10.,8.)),vec3(1.,.6,.65));A(rcone(q,vec3(232.,84.,14.),vec3(246.,60.,16.),9.,3.),vec3(.93,.84,.6));}}
     if(t==2){vec3 bu=vec3(.45,.65,.9);A(ext(sdTr(p.xy,vec2(178.,212.),vec2(222.,212.),vec2(200.,292.)),p.z-cz(p.x,y)-9.,2.,1.),bu);
       A(cap(q,vec3(224.,214.,cz(224.,214.)+11.),vec3(201.,292.,cz(201.,292.)+12.),4.),WH*.9);
@@ -727,8 +729,8 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     if(t==6){A(skirtZ(p,306.,320.,78.,82.,1.25,1.1),mix(c,WH,.5));A(cap(q,vec3(230.,214.,cz(230.,214.)+8.),vec3(226.,240.,cz(226.,240.)+10.),3.),c);A(length(p-vec3(200.,313.,76.))-6.,WH);}
     if(t==7){A(skirtZ(p,304.,318.,76.,80.,1.25,1.1),vec3(.95,.8,.82));
       for(int i=0;i<7+Z0;i++){float fx=(float(i)-3.)*30.;A(length(p-vec3(200.+fx,398.,sqrt(max(0.,13900.-fx*fx))/1.12))-7.,WH);}
-      if(hd_){float v_=abs(ell(p,vec3(200.,170.,-10.),vec3(100.,104.,56.)))-1.5;A(smax(smax(v_,p.z+8.,2.),y-262.,2.),vec3(.9,.93,.97));
-        for(int i=0;i<5+Z0;i++){float fx=(float(i)-2.)*16.;A(length(p-vec3(200.+fx,92.+fx*fx*.008,48.))-6.,mod(float(i),2.)<.5?WH:vec3(1.,.7,.75));}}}
+      if(hd_){float v_=abs(ell(p,vec3(200.,170.,-10.),vec3(100.,104.,56.)))-1.5;A(smax(smax(v_,p.z+8.,2.),y-262.,2.),mix(c,WH,.25));
+        for(int i=0;i<5+Z0;i++){float fx=(float(i)-2.)*16.;A(length(p-vec3(200.+fx,92.+fx*fx*.008,48.))-6.,mod(float(i),2.)<.5?WH:mix(c,WH,.5));}}}
     if(t==8){A(ext(sdTr(p.xy,vec2(180.,212.),vec2(220.,212.),vec2(200.,306.)),p.z-cz(p.x,y)-9.,2.,1.),WH);
       Ak(ell(q,vec3(209.,224.,cz(209.,224.)+13.),vec3(10.,6.,4.)),bl);A(length(q-vec3(200.,224.,cz(200.,224.)+15.))-4.,vec3(.2));
       for(int i=0;i<2+Z0;i++){float by=318.+float(i)*18.;A(length(p-vec3(200.,by,cz(200.,by)+11.))-4.,GOLD);}Ak(rcone(q,vec3(224.,344.,-34.),vec3(236.,408.,-44.),17.,5.),c);}
@@ -744,7 +746,7 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
       Ak(smax(ell(p,vec3(200.,188.,36.),vec3(58.,30.,42.)),178.-y,3.),c);A(skirtZ(p,316.,330.,82.,83.,1.25,1.1),rd);
       A(cap(p,vec3(176.,214.,cz(176.,214.)+10.),vec3(218.,300.,cz(218.,300.)+11.),3.5),vec3(.4));}
     k=-1;}
-  if(k==9){vec3 fc=mix(c,WH,step(.72,sin(p.x*.19)*sin(p.y*.19)));A(tsh(p,208.,340.,9.),fc);A(skirtZ(p,318.,398.,80.,88.,1.25,1.1),fc);A(slvT(q,.95,38.),fc);
+  if(k==9){vec3 fc=mix(c,min(c.r,min(c.g,c.b))>.8?vec3(.35,.45,.7):WH,step(abs(mod(p.x,10.)-5.),1.2));A(tsh(p,208.,340.,9.),fc);A(skirtZ(p,318.,398.,80.,88.,1.25,1.1),fc);A(slvT(q,.95,38.),fc);
     A(ell(q,vec3(268.,291.,10.),vec3(17.,31.,22.)),fc);A(cap(p,vec3(172.,214.,cz(172.,214.)+13.),vec3(218.,290.,cz(218.,290.)+15.),6.),WH);
     A(cap(p,vec3(228.,214.,cz(228.,214.)+10.),vec3(201.,258.,cz(201.,258.)+12.),6.),WH);vec3 ob=vec3(.75,.12,.18);A(skirtZ(p,290.,322.,84.,84.,1.25,1.1),ob);k=-1;}
   if(k>=0){
@@ -802,24 +804,25 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     A(ext(rb(vec2(p.x-233.,p.y-266.),vec2(8.,9.),5.),p.z-cz(233.,266.)-17.,2.,1.),GOLD);
     for(int i=0;i<3+Z0;i++){float by=272.+float(i)*22.,bx=op?170.:200.;A(length(p-vec3(bx,by,cz(bx,by)+19.))-4.,GOLD);}k=-1;}
   if(k>=15){int j=k-15;bool op=(uOpen>.5);float bx=op?170.:200.,sx=op?30.:0.;
-    float hem=(j==1||j==5)?372.:(j==4?364.:(j==9?318.:342.));vec3 m=c,dk=c*.62;
+    float hem=(j==1||j==5)?372.:(j==4?364.:(j==9?318.:342.));vec3 m=c,dk=c*.62;bool wc=min(c.r,min(c.g,c.b))>.8,dkc=dot(c,vec3(.3,.59,.11))<.25;
     if(j==10)m=mix(c,.6+.4*cos(p.x*.07+p.y*.05+vec3(0.,2.1,4.2)),.6);
     float fz=(j==11)?1.8*sin(p.x*.8)*sin(p.y*.8)*sin(p.z*.8):0.;
     if(j==13){float qt=5.*abs(sin(p.x*.14)*sin(p.y*.14));A(ctsh(p,208.,hem,18.)-qt+2.,m);A(slvT(q,.9,39.)-qt*.7,m);}
     else if(j==8){float cp=skirt(p,214.,336.,70.,112.);if(op)cp=smax(cp,min(p.z-6.,26.-abs(p.x-200.)),1.5);A(cp,m);}
-    else if(j==9){A(smax(ctsh(p,230.,hem,19.),min(p.z-6.,(op?20.:2.)-abs(p.x-200.)),1.5),m);}
-    else{A(ctsh(p,208.,hem,15.)-fz,m);A(slvT(q,.85,36.)-fz,m);}
+    else if(j==9){A(ctsh(p,230.,318.,17.),m);A(ext(sdTr(p.xy,vec2(180.,228.),vec2(220.,228.),vec2(200.,258.)),p.z-cz(p.x,p.y)-18.,2.,1.),vec3(.97));}
+    else{vec3 b1=m;if(j==0){if(p.y>258.&&p.y<278.)b1=wc?vec3(.75,.1,.15):vec3(.97);else if(p.y>282.&&p.y<294.)b1=dkc?vec3(.75,.1,.15):vec3(.07);}if(j==5&&p.y>298.&&p.y<315.)b1=dkc?vec3(.5):c*.5;A(ctsh(p,208.,hem,15.)-fz,b1);A(slvT(q,.85,36.)-fz,m);}
     Ar(length(vec2(length(vec2(p.x-200.,p.z*1.25))-65.,p.y-212.))-((j==1||j==11)?9.:6.),(j==6)?dk:m*.86);
-    if(j==0){A(ctsh(p,262.,276.,16.5),vec3(.96));A(ctsh(p,280.,287.,16.5),vec3(.08));zipper(p,224.,338.,16.,op);}
+    if(j==0){zipper(p,224.,338.,16.,op);}
     if(j==1){A(ctsh(p,296.,312.,18.),dk);for(int i=0;i<2+Z0;i++){float e=float(i)*2.-1.;A(cap(p,vec3(bx,304.,cz(bx,304.)+20.),vec3(bx+e*14.,348.,cz(bx+e*14.,348.)+19.),4.),dk);A(cap(q,vec3(200.+e*(22.+sx),214.,cz(200.+e*(22.+sx),214.)+14.),vec3(bx,300.,cz(bx,300.)+16.),5.),dk);}}
+    if(j==2)zipper(p,224.,338.,17.,op);
     if(j==2||j==5)for(int i=0;i<4+Z0;i++){float e=(i<2)?-1.:1.,y=(i==0||i==2)?248.:308.,x=200.+e*(33.+sx*.4);if(j==2)A(bxs(p,vec3(x,y,cz(x,y)+16.),vec3(13.,14.,2.5),2.),m*.8);else{float x2=200.+e*(17.+sx),y2=236.+float(i-(i/2)*2)*30.;A(length(p-vec3(x2,y2,cz(x2,y2)+17.))-4.5,GOLD);}}
-    if(j==5){A(ctsh(p,300.,313.,17.),dk);for(int i=0;i<2+Z0;i++){float e=float(i)*2.-1.;A(bxs(p,vec3(200.+e*52.,216.,cz(200.+e*52.,216.)+12.),vec3(15.,4.,4.),2.),dk);}}
+    if(j==5){A(ctsh(p,300.,313.,17.),dk);for(int i=0;i<2+Z0;i++){float e=float(i)*2.-1.;A(bxs(p,vec3(200.+e*52.,216.,cz(200.+e*52.,216.)+12.),vec3(20.,6.,9.),2.),dkc?vec3(.5):dk);}A(bxs(p,vec3(200.,306.,cz(200.,306.)+21.),vec3(11.,11.,3.),2.),GOLD);}
     if(j==3){A(ctsh(p,326.,342.,16.),vec3(.95));A(bxs(p,vec3(230.+sx*.4,250.,cz(230.+sx*.4,250.)+16.),vec3(12.,9.,1.5),2.),vec3(.95));for(int i=0;i<4+Z0;i++){float y=240.+float(i)*26.;A(length(p-vec3(bx,y,cz(bx,y)+16.))-3.,vec3(.95));}}
     if(j==4)for(int i=0;i<3+Z0;i++){float y=244.+float(i)*32.;A(cap(p,vec3(bx-13.,y,cz(bx-13.,y)+19.),vec3(bx+13.,y,cz(bx+13.,y)+19.),4.2),vec3(.45,.25,.1));A(cap(p,vec3(bx-20.,y-5.,cz(bx-20.,y-5.)+16.),vec3(bx-10.,y,cz(bx-10.,y)+17.),1.8),vec3(.9,.82,.62));}
     if(j==6){A(ctsh(p,328.,342.,16.),dk);zipper(p,228.,328.,16.,op);}
     if(j==7){A(ctsh(p,258.,261.,16.),dk);for(int i=0;i<12+Z0;i++){float x=146.+float(i)*10.;if(!op||abs(x-200.)>30.)A(cap(p,vec3(x,262.,cz(x,262.)+16.),vec3(x,281.,cz(x,281.)+17.),2.),m*.82);}zipper(p,224.,338.,16.,op);}
     if(j==8){for(int i=0;i<2+Z0;i++){float x=200.+(float(i)*2.-1.)*(9.+sx);A(length(p-vec3(x,230.,cz(x,230.)+22.))-6.,GOLD);}}
-    if(j==9){for(int i=0;i<4+Z0;i++){float x=200.+((i<2)?-1.:1.)*(30.+sx*.5),y=(i==0||i==2)?262.:294.;A(bxs(p,vec3(x,y,cz(x,y)+19.),vec3(19.,13.,5.),6.),m);}A(ctsh(p,307.,313.,23.),vec3(.1));A(bxs(p,vec3(bx,310.,cz(bx,310.)+25.),vec3(8.,6.,3.),1.5),vec3(.9));}
+    if(j==9){for(int i=0;i<4+Z0;i++){float x=200.+((i<2)?-1.:1.)*(32.+sx*.5),y=(i==0||i==2)?263.:295.;A(bxs(p,vec3(x,y,cz(x,y)+21.),vec3(19.,13.,6.),5.),mix(c,WH,.2));}A(ctsh(p,307.,314.,24.),vec3(.1));A(bxs(p,vec3(bx,310.,cz(bx,310.)+27.),vec3(9.,7.,3.),1.5),vec3(.95));}
     if(j==10||j==13)zipper(p,230.,hem-6.,(j==13)?21.:16.,op);
     if(j==11)for(int i=0;i<6+Z0;i++){float x=200.+((i<3)?-1.:1.)*(28.+sx*.5),y=240.+float(i-(i/3)*3)*36.;A(heart(p,vec2(x,y),11.,cz(x,y)+18.,4.),vec3(.98,.9,.92));}
     if(j==12){for(int i=0;i<14+Z0;i++){float x=152.+mod(float(i)*37.,97.),y=228.+mod(float(i)*53.,108.);if(!op||abs(x-200.)>30.)A(star5r(p,vec2(x,y),(i%3==0)?8.:4.5,cz(x,y)+15.5,2.5,1.),(i%2==0)?GOLD:vec3(1.));}zipper(p,224.,338.,16.,op);}
@@ -972,8 +975,8 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     if(k==13){A(ell(q,vec3(243.,404.,24.),vec3(38.,20.,42.)),c);A(ell(q,vec3(243.,411.,50.),vec3(31.,11.,19.)),mix(c,WH,.45));A(ell(q,vec3(243.,421.,24.),vec3(41.,6.,45.)),vec3(.72,.5,.28));
       for(int i=0;i<3+Z0;i++){float fy=388.+float(i)*6.,fz=40.+float(i)*9.;A(cap(q,vec3(234.,fy,fz),vec3(252.,fy,fz),2.),WH);}
       for(int i=0;i<2+Z0;i++){float o_=float(i)*9.;A(cap(q,vec3(274.-o_*.3,414.,30.+o_),vec3(268.-o_*.3,398.,38.+o_),2.4),WH);}}
-    if(k==14){A(ell(q,vec3(243.,409.,34.),vec3(32.,15.,32.)),c);A(rcone(q,vec3(243.,413.,42.),vec3(243.,419.,68.),15.,5.),c);
-      A(smax(ell(q,vec3(243.,405.,2.),vec3(31.,17.,24.)),q.z-8.,2.),c);A(rcone(q,vec3(243.,412.,-12.),vec3(243.,427.,-15.),7.,3.5),c);A(length(vec2(length(q.xz-vec2(243.,14.))-31.5,q.y-392.))-3.2,c);}
+    if(k==14){float sh_=smin(ell(q,vec3(243.,407.,8.),vec3(30.,18.,30.)),rcone(q,vec3(243.,411.,24.),vec3(243.,421.,68.),17.,5.),12.);
+      sh_=smax(sh_,-ell(q,vec3(243.,392.,8.),vec3(23.,13.,26.)),3.);A(smin(sh_,rcone(q,vec3(243.,411.,-10.),vec3(243.,428.,-15.),9.,3.),6.),c);}
     if(k==11){float sl_=length(max(abs(q.xz-vec2(243.,22.))-vec2(15.,17.),0.))-26.;A(max(sl_,abs(q.y-421.)-4.5),vec3(.95,.96,.97));A(max(sl_,abs(q.y-427.5)-3.),vec3(.28,.4,.44));
       float u_=abs(q.x-243.);vec2 w_=vec2(u_,q.y);
       float st_=abs(ell(q,vec3(243.,405.,14.),vec3(39.,31.,37.)))-2.8;st_=smax(st_,16.-q.z,2.);st_=smax(st_,max(q.y-418.,379.-q.y),2.);
@@ -1004,7 +1007,7 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     else if(k==8){A(chainD(p,3.8),c);}
     else if(k==9){A(chainD(p,3.2),GOLD);float z0=nzN(200.,242.)+8.;vec3 u=p-vec3(200.,242.,z0);A(max(max(length(u.xy)-18.,13.-length(u.xy-vec2(9.,-5.))),abs(u.z)-4.),c);A(length(p-vec3(200.,222.,nzN(200.,222.)+7.))-4.,GOLD);}
     else if(k==10){A(chainD(p,3.2),GOLD);float z0=nzN(200.,242.)+8.;vec3 u=p-vec3(200.,242.,z0);A(max(length(u.xy)-10.,abs(u.z)-5.),c);for(int i=0;i<8+Z0;i++){float a=float(i)*.7854;A(length(u-vec3(16.*cos(a),16.*sin(a),0.))-3.6,c);}A(length(p-vec3(200.,222.,nzN(200.,222.)+7.))-4.,GOLD);}
-    else if(k==11){A(chainD(p,3.2),GOLD);float z0=nzN(200.,242.)+8.;vec3 u=p-vec3(200.,242.,z0);float a=max(abs(u.x-3.+u.y*.45)-6.,abs(u.y+9.)-12.);float b=max(abs(u.x+3.+u.y*.45)-6.,abs(u.y-9.)-12.);A(max(min(a,b),abs(u.z)-4.),c);A(length(p-vec3(200.,222.,nzN(200.,222.)+7.))-4.,GOLD);}
+    else if(k==11){A(chainD(p,3.2),GOLD);float z0=nzN(200.,258.)+9.;A(ext(min(sdTr(p.xy,vec2(206.,236.),vec2(186.,262.),vec2(208.,262.)),sdTr(p.xy,vec2(192.,284.),vec2(214.,254.),vec2(194.,254.))),p.z-z0,3.,1.),c);A(length(p-vec3(200.,232.,nzN(200.,232.)+7.))-4.,GOLD);}
     else if(k==12){A(chainD(p,2.4),vec3(.75,.1,.1));float z0=nzN(200.,242.)+8.;vec3 u=p-vec3(200.,242.,z0);A(bxs(p,vec3(200.,245.,z0),vec3(13.,18.,4.),4.),c);A(bxs(p,vec3(200.,245.,z0+4.),vec3(3.,11.,1.5),1.),GOLD);A(length(p-vec3(200.,222.,nzN(200.,222.)+7.))-4.,GOLD);}
   }
   k=hp?-1:uIt[6];c=uCl[6];gLc=6.;
@@ -1056,13 +1059,13 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
     else if(k==16){for(int i=0;i<6+Z0;i++){float a=float(i)*1.0472;A(length(q-vec3(228.+19.*cos(a),143.+19.*sin(a),62.))-7.5,c);}A(ell(q,vec3(228.,143.,62.),vec3(13.,13.,5.)),mix(c,WH,.7));}
     else if(k==17){vec2 u=p.xy-vec2(228.,143.);A(length(vec2(length(u)-20.,p.z-64.))-2.4,c);A(cap(p,vec3(244.,156.,63.),vec3(252.,184.,62.),1.),c);A(cap(p,vec3(252.,184.,62.),vec3(240.,212.,56.),1.),c);}
     else if(k==18||k==19){float big=(k==19)?1.:0.;vec2 r=vec2(19.+8.*big,13.+8.*big);
-      A(ell(q,vec3(226.,143.,63.),vec3(r,7.)),mix(c,WH,.6));A(length(vec2((length(e/r*20.)-20.)*.8,q.z-65.))-3.2,c);A(bridge-1.5,c);A(cap(q,vec3(244.,142.,62.),vec3(274.,140.,12.),3.+big),c);}
+      vec3 ln=k==19?mix(uC,mix(c,WH,.5),.35):mix(c,WH,.6);if(k==19&&length(q.xy-vec2(228.,143.))<6.)ln=mix(vec3(.08),c,.25);if(k==19&&abs(q.x-219.+(p.y-135.))<2.5&&p.y<146.)ln=WH;A(ell(q,vec3(226.,143.,63.),vec3(r,7.)),ln);A(length(vec2((length(e/r*20.)-20.)*.8,q.z-65.))-3.2,c);A(bridge-1.5,c);A(cap(q,vec3(244.,142.,62.),vec3(274.,140.,12.),3.+big),c);}
     else if(k==20){for(int i=0;i<4+Z0;i++){vec2 a=vec2(236.+float(i)*8.,166.-float(i*i)*1.6);A(length(q-vec3(a,hz3(a)+1.))-3.4+float(i)*.4,mix(c,WH,.5));}}
     else if(k==21){A(heart(q,vec2(243.,171.),14.,hz3(q.xy),2.),c);}
     else if(k==22){vec2 a=vec2(236.,170.);float z=hz3(a)+1.;A(smin(length(p-vec3(236.,172.,z))-5.5,rcone(p,vec3(236.,172.,z),vec3(234.,159.,z),5.,.8),3.),c);}
     else if(k==23){vec2 u=p.xy-vec2(240.,169.);u=vec2(u.x*.82-u.y*.57,u.x*.57+u.y*.82);A(ext(rb(u,vec2(19.,7.),7.),p.z-hz3(p.xy)-1.,1.5,1.),c);A(ext(rb(u,vec2(6.,5.5),1.),p.z-hz3(p.xy)-2.5,1.,.5),mix(c,WH,.7));}
     else if(k==24){vec3 g1=vec3(.3,.55,.2);A(ell(q,vec3(228.,143.,63.),vec3(19.,19.,4.)),g1);A(ell(q,vec3(228.,143.,65.),vec3(16.,16.,4.)),vec3(.78,.9,.6));for(int i=0;i<6+Z0;i++){float a=float(i)*1.0472;A(ell(q,vec3(228.+7.*cos(a),143.+7.*sin(a),69.),vec3(2.,2.,1.)),vec3(.95,.97,.8));}}
-    else if(k==25){A(length(p-vec3(200.,183.,98.))-22.,c);A(length(p-vec3(192.,175.,119.))-4.,mix(c,WH,.8));}
+    else if(k==25){vec3 bb=mix(uC,c,.55);if(length(p.xy-vec2(200.,183.))>18.)bb=mix(c,WH,.25);A(length(p-vec3(200.,183.,98.))-22.,bb);A(length(p-vec3(210.,193.,117.))-2.,WH);A(length(p-vec3(192.,175.,119.))-4.,mix(c,WH,.8));}
     else if(k==26){vec3 gr=vec3(.25,.5,.2);A(cap(p,vec3(160.,188.,70.),vec3(232.,178.,76.),2.2),gr);A(ell(p,vec3(174.,192.,73.),vec3(10.,4.,3.)),gr);for(int i=0;i<5+Z0;i++){float a=float(i)*1.2566;A(length(p-vec3(240.+7.*cos(a),176.+7.*sin(a),75.))-7.,c);}A(length(p-vec3(240.,176.,80.))-6.,c*.7);}
     else if(k==27){A(ell(p,vec3(200.,181.,80.),vec3(22.,14.,5.)),c);A(length(vec2(length(p.xy-vec2(200.,190.))-11.,p.z-86.))-3.,mix(c,WH,.5));A(length(p-vec3(200.,181.,86.))-5.,mix(c,WH,.5));}
     else if(k==28){A(ell(p,vec3(200.,167.,75.),vec3(19.,14.,10.)),c);A(ell(q,vec3(207.,167.,85.),vec3(3.5,6.,3.)),c*.35);}
@@ -1096,14 +1099,15 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
   }
   k=hp?-1:uIt[8];c=uCl[8];gLc=8.;
   if(k>=10){vec3 h=uHR+vec3(6.,0.,18.);vec3 wd=vec3(.45,.3,.18);
-    if(k==10){A(cap(p,h+vec3(0.,14.,0.),h+vec3(8.,-30.,4.),6.),vec3(.18));A(length(p-h-vec3(10.,-44.,5.))-17.,c);A(cylY(p,h+vec3(9.,-33.,4.),9.,3.,1.),vec3(.75));}
+    if(k==10){vec3 a=h+vec3(-2.,18.,0.),b=h+vec3(9.,-32.,4.),m=h+vec3(12.,-48.,5.);A(rcone(p,a,b,4.5,7.5),vec3(.16));A(length(p-a)-6.,vec3(.75));
+      A(length(p-b)-9.,GOLD);A(length(p-m)-18.-.9*sin(p.x*1.3)*sin(p.y*1.3),c);A(length(vec2(length(p.xz-m.xz)-17.5,p.y-m.y))-2.,vec3(.8));A(length(p-h-vec3(5.,-12.,11.))-3.,vec3(.9,.1,.1));}
     else if(k==11){vec3 m=h+vec3(10.,-12.,8.);A(bxs(p,m,vec3(25.,31.,8.),2.),c);A(bxs(p,m+vec3(3.,0.,0.),vec3(24.,27.,5.5),1.),vec3(.97,.95,.88));A(bxs(p,m+vec3(0.,0.,9.),vec3(13.,7.,1.),1.),GOLD);}
-    else if(k==12){vec3 m=h+vec3(24.,-58.,0.);vec3 u=p-m;float r=(length(u.xy/vec2(24.,30.))-1.)*25.;A(cap(p,h+vec3(0.,6.,0.),h+vec3(14.,-30.,0.),4.),vec3(.18));A(length(vec2(r,u.z))-4.,c);float st_=min(abs(mod(u.x+4.,8.)-4.),abs(mod(u.y+4.,8.)-4.));A(max(max(st_-.8,abs(u.z)-.9),r),vec3(.95));}
-    else{vec3 t=h+vec3(58.,-104.,0.);A(cap(p,h+vec3(-8.,14.,0.),t,2.8),wd);A(cap(p,t,t+vec3(4.,100.,0.),.9),vec3(.9));A(ell(p,t+vec3(4.,112.,0.),vec3(14.,9.,6.)),c);A(rcone(p,t+vec3(14.,112.,0.),t+vec3(24.,112.,0.),2.,9.),c);A(length(p-h-vec3(8.,-8.,5.))-7.,vec3(.7));}
+    else if(k==12){vec3 m=h+vec3(40.,-90.,0.);vec3 u=p-m;float r=(length(u.xy/vec2(24.,30.))-1.)*25.;A(cap(p,h+vec3(-8.,18.,0.),h+vec3(28.,-62.,0.),4.5),vec3(.18));A(length(vec2(r,u.z))-4.,c);float st_=min(abs(mod(u.x+4.,8.)-4.),abs(mod(u.y+4.,8.)-4.));A(max(max(st_-.8,abs(u.z)-.9),r),vec3(.95));}
+    else{vec3 t=h+vec3(70.,-140.,0.);A(cap(p,h+vec3(-18.,34.,0.),t,3.),wd);A(cap(p,t,t+vec3(4.,100.,0.),.9),vec3(.9));A(ell(p,t+vec3(4.,112.,0.),vec3(14.,9.,6.)),c);A(rcone(p,t+vec3(14.,112.,0.),t+vec3(24.,112.,0.),2.,9.),c);A(length(p-h-vec3(8.,-8.,5.))-7.,vec3(.7));}
     k=-1;}
   if(k==8){vec3 h=uHR+vec3(4.,-4.,20.);A(cylY(p,h,17.,23.,4.),vec3(.8,.62,.43));A(cylY(p,h+vec3(0.,-24.,0.),19.,3.,2.),WH);
     A(cap(p,h+vec3(2.,-24.,0.),h+vec3(10.,-55.,0.),3.5),c);for(int i=0;i<5+Z0;i++){float f=float(i);Ak(length(p-h-vec3((f-2.)*5.5,15.-mod(f,2.)*7.,18.5))-4.,vec3(.12,.07,.05));}k=-1;}
-  if(k==9){vec3 h=uHR+vec3(4.,0.,14.),e=h+vec3(28.,-48.,8.);Ag(cap(p,h,e,2.6),vec3(.7));A(bxs(p,e+vec3(0.,-8.,0.),vec3(15.,25.,4.),3.),c);
+  if(k==9){vec3 h=uHR+vec3(4.,0.,14.),e=h+vec3(46.,-80.,8.);Ag(cap(p,h+vec3(-9.,16.,0.),e,2.8),vec3(.7));A(bxs(p,e+vec3(0.,-8.,0.),vec3(15.,25.,4.),3.),c);
     A(length(p-e-vec3(-6.,-24.,5.))-4.5,vec3(.1));A(length(p-e-vec3(-6.,-13.,5.))-3.5,vec3(.1));k=-1;}
   if(k>=0){
     vec3 H0=vec3(292.,297.,62.);vec3 DH=uHR+vec3(15.,5.,32.)-H0;p-=DH;
@@ -1132,8 +1136,11 @@ float cmap(vec3 p){p=rt(p);gPy=p.y;gCy=0.;
   k=hp?-1:uIt[9];c=uCl[9];gLc=9.;
   if(k>=8){
     if(k==8){A(ell(q,vec3(284.,232.,-34.),vec3(42.,52.,4.)),mix(c,WH,.45));A(ell(q,vec3(270.,310.,-34.),vec3(30.,34.,4.)),mix(c,WH,.65));for(int i=0;i<3+Z0;i++){vec2 b=vec2(300.+float(i)*8.,200.+float(i)*32.);A(cap(q,vec3(238.,268.,-31.),vec3(b,-31.),2.),c);}}
-    else if(k==9){vec3 a=vec3(236.,262.,-44.),e=vec3(312.,188.,-40.);A(cap(q,a,e,5.),c*.7);for(int i=0;i<3+Z0;i++){vec3 t=vec3(352.-float(i)*24.,236.+float(i)*40.,-40.);A(cap(q,e,t,3.5),c*.7);vec3 m=(a+t)*.5+vec3(10.,-8.,0.);A(ell(q,m,vec3(30.,26.,3.)),c);}}
-    else{vec3 a=vec3(214.,366.,-52.),b=vec3(312.,372.,-30.),d_=vec3(326.,296.,-20.),e=vec3(302.,262.,-18.);A(smin(cap(p,a,b,11.),smin(cap(p,b,d_,11.),cap(p,d_,e,10.),9.),9.),c);A(length(p-e)-11.,mix(c,WH,.5));}
+    else if(k==9){vec2 a=vec2(236.,262.),e=vec2(312.,186.),t0=vec2(356.,232.),t1=vec2(334.,282.),t2=vec2(298.,320.);
+      float w=min(sdTr(q.xy,a,e,t0),min(sdTr(q.xy,a,t0,t1),sdTr(q.xy,a,t1,t2)));w=max(w,-min(length(q.xy-vec2(356.,264.))-22.,length(q.xy-vec2(326.,314.))-22.));
+      A(ext(w,q.z+40.,2.5,1.5),c);float bn=min(seg2(q.xy,a,e),min(seg2(q.xy,e,t0),min(seg2(q.xy,e,t1),seg2(q.xy,e,t2))));A(length(vec2(bn,q.z+38.))-4.,c*.65);}
+    else{vec3 a=vec3(214.,366.,-52.),b=vec3(300.,394.,-46.),d_=vec3(350.,338.,-26.),e=vec3(304.,272.,-18.),pr=a;float tl=1e5;
+      for(int i=1;i<13+Z0;i++){float t=float(i)/12.,u=1.-t;vec3 n_=u*u*u*a+3.*u*u*t*b+3.*u*t*t*d_+t*t*t*e;tl=smin(tl,cap(p,pr,n_,10.5),3.);pr=n_;}A(tl,c);A(length(p-e)-11.,mix(c,WH,.5));}
     k=-1;}
   if(k>=0){
     if(k==0){vec3 u=q-vec3(262.,246.,-30.);float cs=.866,sn=.5;vec3 r=vec3(cs*u.x-sn*u.y,sn*u.x+cs*u.y,u.z);A(ell(r,vec3(44.,-4.,0.),vec3(48.,17.,6.)),c);A(ell(r,vec3(32.,24.,0.),vec3(40.,14.,6.)),c);A(ell(r,vec3(18.,46.,0.),vec3(28.,12.,6.)),c);}
@@ -1199,7 +1206,7 @@ void main(){gCA=cos(uAng);gSA=sin(uAng);nC=uIt[10]>=0?79.:(uIt[11]>=0?73.:(uIt[2
   bool head=xy.y<CUT;
   vec4 outc=vec4(0.);
   if(a>0.){
-    vec3 p=pm,rd=vec3(0.,0.,-1.),n;float dbb=(uPass==3)?occH(p):bmap(p);float gb=gB;float dcc=cmap(p);vec3 gcc=gC;float ggl=gG;float gl0=gL;bool acc=(gl0<1.5||(gl0>4.5&&gl0<9.5)||gl0>11.5);bool isC=(uPass==3)||dcc<dbb+.4;float emb=0.;if(uIt[10]==11&&abs(gl0-10.)<.5){vec3 r=rt(p);if(uOpen>.5)r.x-=sign(r.x-200.)*7.;vec2 uv=(r.xy-vec2(136.,240.))/128.;if(r.z>15.&&uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){vec4 tx=texture(uTx,uv);emb=tx.a;gcc=mix(gcc,tx.rgb,emb);}}
+    vec3 p=pm,rd=vec3(0.,0.,-1.),n;float dbb=(uPass==3)?occH(p):bmap(p);float gb=gB;float dcc=cmap(p);vec3 gcc=gC;float ggl=gG;float gl0=gL;bool acc=(gl0<1.5||(gl0>4.5&&gl0<9.5)||gl0>11.5);bool isC=(uPass==3)||dcc<dbb+.4;float emb=0.;if((uIt[10]==11&&abs(gl0-10.)<.5)||(uIt[10]!=11&&uIt[2]==17&&abs(gl0-2.)<.5)){vec3 r=rt(p);if(uOpen>.5)r.x-=sign(r.x-200.)*7.;vec2 uv=(r.xy-vec2(136.,240.))/128.;if(r.z>15.&&uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){vec4 tx=texture(uTx,uv);emb=tx.a;gcc=mix(gcc,tx.rgb,emb);}}
 n=norX(p,isC);vec3 Cm=isC?gcc:C;float lum=dot(Cm,vec3(.3,.59,.11));Cm=mix(Cm,vec3(.46,.46,.52),clamp((.32-lum)*4.,0.,1.)*.78*((isC&&ggl<-2.5)?0.:1.));float wsel=0.;if(isC){float mxc=max(Cm.r,max(Cm.g,Cm.b)),mnc=min(Cm.r,min(Cm.g,Cm.b));wsel=smoothstep(.8,.96,lum)*(1.-smoothstep(.08,.22,mxc-mnc));Cm*=1.-.06*wsel;}float lowK=.15*smoothstep(322.,352.,p.y)+.7*smoothstep(372.,400.,p.y);float wz=wsel*max(lowK,1.-smoothstep(235.,275.,p.y));
     vec3 Cs2=min(Cm+.1*(1.-Cm),vec3(1.-.7*gZD));
     vec3 rr=refract(rd,n,1./1.45);if(dot(rr,rr)<.5)rr=rd;
@@ -1411,7 +1418,35 @@ vSet('held','麥克風,書本,網球拍,釣竿',(j,c,d,l)=>[
  ()=>vS('M307 318L322 282','#2e2e2e',8)+vS([319,327,335,343].map(x=>`M${x} 229V279`).join('')+[238,246,254,262,270].map(y=>`M309 ${y}H353`).join(''),'#c4c4c4',1)+vS('M307 254a24 30 0 1 0 48 0a24 30 0 1 0-48 0',c,8),
  ()=>vS('M299 326L365 208','#73491f',5.5)+vS('M365 208L369 308','#999',1.5)+vE(369,320,14,9,c)+vP('M381 320L393 311V329Z',c)+vO(315,304,7,'#b3b3b3')][j]());
 vSet('back','仙子翅膀,龍翼,貓尾巴',(j,c,d,l)=>j==0?vM(vE(284,232,42,52,mix(c,.45))+vE(270,310,30,34,mix(c,.65))+vS('M238 268L300 200M238 268L308 232M238 268L316 264',c,4)):j==1?vM([[304,241],[292,261],[280,281]].map(([x,y])=>vE(x,y,30,26,c)).join('')+vS('M236 262L312 188L352 236M312 188L328 276M312 188L304 316',mix(c,-.3),8)):vS('M214 366L312 372L326 296L302 262',c,22).replace('round"','round" stroke-linejoin="round"')+vO(302,262,11,l));
+const DEL=new Set('透膚上衣,塗鴉T,海軍條紋衫,海軍條紋T,夏威夷襯衫,畫家工作服,雷射銀外套,星空外套,吐司帽,花朵眼鏡,綁帶浴袍大衣'.split(','));
+const itm=(id,n)=>CATS.find(c=>c.id===id).items.find(x=>x[0]===n);
+AD('suit','浴袍',c=>SL(c,85)+vP(TP(213,372,6,0),c)+vS('M176 216L200 298L224 216',mix(c,-.3),9)+vR(124,296,152,16,mix(c,-.3))+vS('M200 306L186 350M200 306L214 350',mix(c,-.3),8));
+itm('face','泡泡糖泡泡')[0]='泡泡糖';
+const isW=c=>parseInt(c.slice(1),16)>0xe6e6e6&&c.slice(1,3)>'d0'&&c.slice(5)>'d0';
+['菱格紋背心','北歐雪花毛衣','棋盤格上衣','波點上衣','緊身運動衫','單車衣'].forEach(n=>{const it=itm('top',n),f=it[1];it[1]=(c,d,l)=>isW(c)?f(c,d,l).replaceAll('"#fff"','"#6687cc"'):f(c,d,l)});
+const base=c=>SL(c,60)+vP(TP(213,350,6,0),c);
+setItem('top','扎染T',c=>base(c)+[0,1,2].map(k=>vS('M'+[...Array(30)].map((_,i)=>{const r=2+i*2,a=(1.5708-r*.17+k*6.2832)/3;return (200+r*Math.cos(a)).toFixed(1)+' '+(285+r*Math.sin(a)).toFixed(1)}).join('L'),isW(c)?'#6687cc':mix(c,.75),7)).join(''));
+setItem('top','乳牛紋上衣',c=>{let o=base(c);for(let y=216;y<346;y+=5)for(let x=160;x<240;x+=5){const X=x-198;if(Math.sin(X*.09+2*Math.sin(y*.07))*Math.sin(y*.1+2*Math.sin(X*.06))>.3)o+=vR(x,y,5.5,5.5,'#161616')}return o});
+setItem('top','彩虹條紋T',c=>{const g='<pattern id="rbw" patternUnits="userSpaceOnUse" y="208" width="400" height="126">'+[0,1,2,3,4,5,6].map(i=>{const h=[0,.33,.67].map(q=>Math.round(255*(.55+.4*Math.cos(6.283*(i/7-q)))));return `<rect y="${i*18}" width="400" height="18" fill="rgb(${h})"/>`}).join('')+'</pattern>';return g+SL('url(#rbw)',60)+vP(TP(213,350,6,0),'url(#rbw)')});
+setItem('top','碎花上衣',c=>base(c)+[[178,242],[218,250],[196,278],[170,310],[224,300],[202,332]].map(([x,y])=>[0,1,2,3,4].map(i=>vO(x+6*Math.sin(i*1.257),y-6*Math.cos(i*1.257),4.5,isW(c)?'#f27fa6':mix(c,.8))).join('')+vO(x,y,3,'#ffcc26')+vE(x+13,y+11,5,3,'#339944')).join(''));
+{const it=itm('top','星星長袖T'),f=it[1];it[1]=(c,d,l)=>c.toLowerCase()==='#f6d62a'?f(c,d,l).replaceAll('#ffd84d','#8c3805'):f(c,d,l)}
+const jsv=(c,t,n)=>{const q=mix(c,-.05);return vP('M166 214H180Q200 250 220 214H234Q232 250 256 260L260 352H140L144 260Q168 250 166 214Z',c)+['M180 214Q200 252 220 214','M234 214Q232 250 256 260','M166 214Q168 250 144 260'].map(d=>vS(d,'#fff',9)+vS(d,'#552583',4)).join('')+`<g fill="#552583" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="middle" font-weight="900" font-style="italic" font-family="sans-serif"><text x="200" y="274" font-size="23" textLength="${Math.min(84,t.length*16)}" lengthAdjust="spacingAndGlyphs">${esc(t)}</text><text x="200" y="330" font-size="50">${esc(n)}</text></g>`};
+setItem('top','球衣',c=>jsv(c,st.jt,st.jn));
+const _emb=embTex;embTex=function(){if(st.sel.top!==17||st.sel.coat===VEST)return _emb();const v=document.createElement('canvas');v.width=v.height=512;const x=v.getContext('2d');x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+  const dk=isDark(st.col.top);[[st.jt,262,30],[st.jn,310,56]].forEach(([t,y,z])=>{x.font=`italic 900 ${z*4}px sans-serif`;x.lineWidth=16;x.strokeStyle=dk?'#552583':'#fff';x.fillStyle=dk?'#fff':'#552583';const py=(y-240)*4;x.strokeText(t,256,py,390);x.fillText(t,256,py,390)});return v};
+const isDark=c=>{const n=parseInt((c||'#888888').slice(1),16);return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<95};
+setItem('suit','熊貓裝',(()=>{const f=itm('suit','熊貓裝')[1];return c=>f(c).replace(/<circle cx="(178|222)" cy="214"[^>]*>/g,'')})());
+{const it=itm('suit','和服浴衣'),f=it[1];it[1]=(c,d,l)=>f(c,d,l)+[172,186,214,228].map(x=>vS(`M${x} 222V394`,isW(c)?'#5973b3':'#fff',2.5)).join('')}
+setItem('coat','機車賽車外套',c=>SL(c,85)+vP(TP(213,342,6,0),c)+vR(127,260,146,18,isW(c)?'#bf1a26':'#f7f7f7')+vR(127,282,146,11,isDark(c)?'#bf1a26':'#121212')+vS('M200 222V336','#9aa0a6',3));
+setItem('neck','太陽墜',c=>vS(CH,G,3)+vO(200,262,10,c)+[...Array(8)].map((_,i)=>vO(200+16*Math.cos(i*.7854),262+16*Math.sin(i*.7854),3.8,c)).join(''));
+setItem('neck','平安符',c=>vS(CH,'#c01a1a',3)+vO(200,262,4,G)+vR(187,266,26,36,c)+vR(197,272,6,24,G));
+setItem('held','麥克風',c=>vS('M305 330L316 282','#292929',11)+vO(305,331,6,'#bfbfbf')+vO(316,283,9,G)+vO(319,265,18,c)+vS('M305 258L333 258M302 270L336 270M312 250L312 282M326 250L326 282',mix(c,-.35),1)+vS('M301 266Q319 274 337 266','#ccc',3)+vO(312,302,3,'#e51a1a'));
+setItem('held','網球拍',c=>vS('M299 330L335 250','#2e2e2e',9)+vS([335,343,351,359].map(x=>`M${x} 199V249`).join('')+[208,216,224,232,240].map(y=>`M325 ${y}H369`).join(''),'#c4c4c4',1)+vS('M323 224a24 30 0 1 0 48 0a24 30 0 1 0-48 0',c,8));
+setItem('held','釣竿',c=>vS('M289 346L377 172','#73491f',6)+vS('M377 172L381 272','#999',1.5)+vE(381,284,14,9,c)+vP('M393 284L405 275V293Z',c)+vO(315,304,7,'#b3b3b3'));
+setItem('back','龍翼',c=>{const w=vP('M236 262L312 186L356 232Q330 250 334 282Q306 286 298 320Z',c)+vS('M236 262L312 186L356 232M312 186L334 282M312 186L298 320',mix(c,-.35),7);return w+`<g transform="translate(400 0) scale(-1 1)">${w}</g>`});
+setItem('back','貓尾巴',c=>vS('M214 366C300 394 350 338 304 272',c,21)+vO(304,272,11,mix(c,.5)));
 function ui(){
+for(const c of CATS){const i=st.sel[c.id];if(i!=null&&DEL.has(c.items[i][0]))st.sel[c.id]=null}
   paint();
   $('bears').innerHTML=BEAR.map((b,i)=>`<div><button class="sw${i==st.bear?' on':''}" aria-label="${b[0]}" style="background:radial-gradient(circle at 35% 30%,#fff,${b[1]} 60%,${mix(b[1],-.25)})" onclick="setBear(${i})"></button><br>${b[0]}</div>`).join('');
   const ORD=['top','bottom','suit','coat','shoe','hat','neck','face','held','hair','scarf','back'].map(id=>CATS.findIndex(c=>c.id===id));$('tabs').innerHTML=ORD.map(i=>{const c=CATS[i];return `<button class="tab${i==st.cat?' on':''}" onclick="setCat(${i})">${c.name}</button>`}).join('');
@@ -1420,9 +1455,9 @@ function ui(){
   let lr=$('lockrow');if(!lr){lr=document.createElement('label');lr.id='lockrow';lr.className='lockrow';$('grid').parentNode.insertBefore(lr,$('grid'));lr.addEventListener('change',e=>{st.lock=st.lock||{};st.lock[CATS[st.cat].id]=e.target.checked;persist()})}
   lr.innerHTML=`<input type="checkbox" ${(st.lock&&st.lock[CATS[st.cat].id])?'checked':''}> 隨機搭配時保留這一類`;
   const c=CATS[st.cat],a=st.col[c.id],cur=st.sel[c.id];
-  $('vtxt').style.display=(c.id==='coat'&&cur===VEST)?'flex':'none';['vl','vr'].forEach(k=>{if(document.activeElement!==$(k))$(k).value=st[k]});
+  $('vtxt').style.display=(c.id==='coat'&&cur===VEST)?'flex':'none';$('jtxt').style.display=(c.id==='top'&&cur===17)?'flex':'none';redrawEmb();['vl','vr','jt','jn'].forEach(k=>{if(document.activeElement!==$(k))$(k).value=st[k]});
   $('grid').innerHTML=`<button class="it${cur==null?' on':''}" onclick="pick(-1)"><span style="flex:1;display:flex;align-items:center;font-size:15px;color:#8b9098">無</span><span>不穿戴</span></button>`+
-    IX(c).map(i=>{const it=c.items[i];return ((c.id==='top'&&(i==4||i==5||i==9))||(c.id==='coat'&&i==7))?'':`<button class="it${cur==i?' on':''}" onclick="pick(${i})"><svg viewBox="${c.vb}" preserveAspectRatio="xMidYMid meet"><g stroke="${mix(a,-.35)}" stroke-opacity=".3" stroke-width="1.5">${it[1](a,mix(a,-.28),mix(a,.5))}</g></svg><span>${it[0]}</span></button>`}).join('');
+    IX(c).map(i=>{const it=c.items[i];return ((c.id==='top'&&(i==4||i==5||i==9))||(c.id==='coat'&&i==7)||DEL.has(it[0]))?'':`<button class="it${cur==i?' on':''}" onclick="pick(${i})"><svg viewBox="${c.vb}" preserveAspectRatio="xMidYMid meet"><g stroke="${mix(a,-.35)}" stroke-opacity=".3" stroke-width="1.5">${it[1](a,mix(a,-.28),mix(a,.5))}</g></svg><span>${it[0]}</span></button>`}).join('');
   $('pal').innerHTML=P.map(p=>`<button class="sw${p==a?' on':''}" aria-label="顏色" style="background:radial-gradient(circle at 35% 30%,#fff,${p} 65%)" onclick="setCol('${p}')"></button>`).join('');
 }
 const IX=c=>{const a=c.items.map((_,i)=>i);if(c.id==='bottom')a.sort((x,y)=>((x==1||x==5)-(y==1||y==5))||x-y);return a};
@@ -1481,7 +1516,7 @@ try{const r=JSON.parse(localStorage.getItem(SKEY)||'null');
     CATS.forEach(c=>{let v=r.s&&r.s[c.id];if(c.id==='suit'&&r.sv!==2&&Number.isInteger(v)){v=(v===7)?null:((v===8)?7:v)}if(c.id==='shoe'&&r.nv!==1&&Number.isInteger(v)){v=(v===1)?null:((v>1)?v-1:v)}st.sel[c.id]=(Number.isInteger(v)&&v>=0&&v<c.items.length)?v:null;const col=r.c&&r.c[c.id];if(typeof col==='string'&&/^#[0-9a-f]{3,8}$/i.test(col))st.col[c.id]=col});
     if(Number.isInteger(r.p)&&r.p>=0&&r.p<POSES.length)st.pose=r.p;
     st.coatOpen=!!r.o;
-    if(typeof r.vl==='string')st.vl=Array.from(r.vl).slice(0,8).join('');if(typeof r.vr==='string')st.vr=Array.from(r.vr).slice(0,8).join('');
+    if(typeof r.jt==='string')st.jt=r.jt.slice(0,8);if(typeof r.jn==='string')st.jn=r.jn.slice(0,3);if(typeof r.vl==='string')st.vl=Array.from(r.vl).slice(0,8).join('');if(typeof r.vr==='string')st.vr=Array.from(r.vr).slice(0,8).join('');
     if(r.bg&&typeof r.bg.k==='string'&&(r.bg.k==='grad'||r.bg.k==='transp'||r.bg.k==='custom'||/^#[0-9a-f]{6}$/i.test(r.bg.k))){BG.k=r.bg.k;if(typeof r.bg.c==='string'&&/^#[0-9a-f]{6}$/i.test(r.bg.c))BG.c=r.bg.c}
     if(r.lk&&typeof r.lk==='object')st.lock=r.lk;
   }}catch(e){}
@@ -1533,7 +1568,7 @@ function setBG(k){BG.k=k;renderBG();persist();toast('背景：'+(BGO.find(o=>o[0
 function setBGc(c){BG.k='custom';BG.c=c;bgPrev();persist();[...$('bgs').children].forEach(b=>{if(b.tagName==='BUTTON')b.classList.remove('on')})}
 
 /* ===== 儲存上次搭配 ===== */
-function persist(){try{localStorage.setItem(SKEY,JSON.stringify({v:1,cd:1,sv:2,nv:1,b:st.bear,s:st.sel,c:st.col,p:st.pose,o:st.coatOpen,vl:st.vl,vr:st.vr,bg:BG,lk:st.lock}))}catch(e){}}
+function persist(){try{localStorage.setItem(SKEY,JSON.stringify({v:1,cd:1,sv:2,nv:1,b:st.bear,s:st.sel,c:st.col,p:st.pose,o:st.coatOpen,vl:st.vl,vr:st.vr,jt:st.jt,jn:st.jn,bg:BG,lk:st.lock}))}catch(e){}}
 renderBG();
 </script>
 </body>
