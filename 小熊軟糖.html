@@ -118,7 +118,7 @@ function redrawEmb(){if(embQ)return;embQ=requestAnimationFrame(()=>{embQ=0;if(EM
 function vfont(){if(document.fonts&&document.fonts.load)document.fonts.load('700 40px "LXGW WenKai TC"',st.vl+st.vr).then(f=>{if(f.length)redrawEmb()}).catch(()=>{})}
 function vtype(k,el){st[k]=Array.from(el.value).slice(0,8).join('');redrawEmb();vfont();persist()}
 const mix=(h,t)=>{const n=parseInt(h.slice(1),16),f=t<0?0:255,p=Math.abs(t);return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(f-v)*p).toString(16).padStart(2,'0')).join('')};
-const P=['#e5121f','#f58a12','#f6d62a','#8dc63f','#2a9fca','#a46fe0','#f3829e','#ffffff','#d2ad82','#26262b','#9aa0a6','#3f63a6','#a9b882','#c2d9e0','#756055'];
+const P=['#e5121f','#f58a12','#f6d62a','#8dc63f','#2a9fca','#a46fe0','#f3829e','#ffffff','#d2ad82','#26262b','#9aa0a6','#3f63a6','#615943','#c2d9e0','#756055'];
 const G='#f0c75e';
 const BEAR=[['草莓','#e5121f',1],['橘子','#f58a12',1],['柳橙','#f7b01c',1],['檸檬','#f6d62a',1],['青蘋','#8dc63f',1],['藍莓','#2a9fca',1],['水蜜桃','#f3829e',1],['透明','#f0e08c',.89]];
 const W_=y=>74*Math.sqrt(Math.max(0,1-((y-298)/104)**2));
